@@ -1,0 +1,778 @@
+/*
+  Site do Deck Clone. Sem dependências e sem fontes baixadas.
+  - Títulos: letra de painel de equipamento (DIN), a que já vem no sistema: Bahnschrift no Windows, DIN no Mac e no iPhone,
+    a condensada do Android. É a letra das legendas de mixer e CDJ.
+  - Ciano é a cor do logo e marca o que está conferido; laranja é a cor dos botões do app e fica só na ação de baixar.
+*/
+:root {
+  --bg: #06080c;
+  --panel: #0d1117;
+  --panel-2: #141a22;
+  --line: #232b38;
+  --ink: #eef1f6;
+  --mute: #9aa3b5;
+  --cyan: #1fe5f4;
+  --orange: #ff6a3d;
+  --orange-hi: #ff8a63;
+  --on-orange: #180903;
+  --good: #34d399;
+
+  --display: Bahnschrift, "DIN Alternate", "DIN Condensed", sans-serif-condensed, "Roboto Condensed", "Arial Narrow", sans-serif;
+  --text: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Roboto, Arial, sans-serif;
+  --mono: "Cascadia Mono", "SF Mono", ui-monospace, Consolas, "Roboto Mono", monospace;
+
+  --page: 1180px;
+  --gutter: clamp(20px, 5vw, 48px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--cyan);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ol,
+ul,
+dl,
+dd,
+figure,
+pre {
+  margin: 0;
+}
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  padding: 8px 14px;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 6px;
+  z-index: 20;
+}
+.skip:focus {
+  left: 8px;
+}
+
+/* ---------------------------------------------------------------- botões */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8em 1.35em;
+  border-radius: 10px;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.btn-primary {
+  background: var(--orange);
+  color: var(--on-orange);
+}
+.btn-primary:hover {
+  background: var(--orange-hi);
+}
+.btn-primary:active {
+  transform: translateY(1px);
+}
+.btn-quiet {
+  padding: 0.5em 1.1em;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 15px;
+}
+.btn-quiet:hover {
+  border-color: var(--mute);
+}
+
+/* ---------------------------------------------------------------- cabeçalho */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 12px var(--gutter);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font: 700 21px/1 var(--display);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+.top-nav {
+  display: flex;
+  gap: 24px;
+  margin-left: auto;
+  font-size: 15px;
+}
+.top-nav a {
+  color: var(--mute);
+  text-decoration: none;
+}
+.top-nav a:hover {
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------------- topo */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: clamp(48px, 8vw, 104px) var(--gutter) clamp(56px, 8vw, 112px);
+}
+
+h1 {
+  font: 700 clamp(3.1rem, 7.4vw, 6.1rem) / 0.94 var(--display);
+  font-stretch: 80%;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.lede {
+  max-width: 34em;
+  margin-top: 26px;
+  color: var(--mute);
+  font-size: clamp(1.06rem, 1.5vw, 1.22rem);
+  line-height: 1.55;
+}
+.cta {
+  margin-top: 34px;
+}
+.cta .btn-primary {
+  font-size: 1.12rem;
+}
+.cta-meta {
+  max-width: 30em;
+  margin-top: 14px;
+  color: var(--mute);
+  font-size: 15px;
+}
+.cta-alt {
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+/* O livro da conferência: cada arquivo passa de "copiando" para "conferindo" e "igual"; a biblioteca fica por último. */
+.ledger {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.ledger-decks {
+  display: grid;
+  grid-template-columns: 1fr minmax(40px, 0.5fr) 1fr;
+  align-items: center;
+  padding: 20px 22px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.deck {
+  display: grid;
+  gap: 2px;
+}
+.deck-copy {
+  text-align: right;
+}
+.deck-role {
+  color: var(--mute);
+  font-size: 13px;
+}
+.deck strong {
+  font: 700 1.45rem/1.1 var(--display);
+  letter-spacing: 0.03em;
+}
+.deck-copy strong {
+  color: var(--cyan);
+}
+.deck-wire {
+  height: 2px;
+  margin: 0 14px;
+  background: repeating-linear-gradient(90deg, var(--cyan) 0 8px, transparent 8px 16px);
+  background-size: 16px 2px;
+  opacity: 0.25;
+}
+.ledger.is-running .deck-wire {
+  opacity: 1;
+  animation: wire 0.5s linear infinite;
+}
+.ledger.is-done .deck-wire {
+  opacity: 1;
+  background: var(--cyan);
+}
+@keyframes wire {
+  to {
+    background-position: 16px 0;
+  }
+}
+
+.ledger-rows li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9.5em;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 22px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  font: 13px/1.4 var(--mono);
+}
+.ledger-rows .path {
+  overflow: hidden;
+  color: var(--mute);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.ledger-rows .state {
+  color: var(--mute);
+  font: 600 13px/1.4 var(--text);
+  text-align: right;
+}
+.ledger-rows li[data-state="copying"] .path,
+.ledger-rows li[data-state="checking"] .path,
+.ledger-rows li[data-state="ok"] .path {
+  color: var(--ink);
+}
+.ledger-rows li[data-state="copying"] .state {
+  color: var(--orange-hi);
+}
+.ledger-rows li[data-state="checking"] .state {
+  color: var(--cyan);
+}
+.ledger-rows li[data-state="ok"] .state {
+  color: var(--good);
+}
+
+.ledger-verdict {
+  padding: 16px 22px 18px;
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.ledger.is-done .ledger-verdict {
+  color: var(--ink);
+}
+.ledger-replay {
+  margin: -6px 22px 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cyan);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- faixas de conteúdo */
+
+.band {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: clamp(48px, 7vw, 88px) var(--gutter);
+  border-top: 1px solid var(--line);
+}
+.band-head {
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+h2 {
+  font: 700 clamp(2rem, 4.2vw, 3rem) / 1 var(--display);
+  font-stretch: 82%;
+  letter-spacing: -0.005em;
+}
+.band-head p {
+  max-width: 38em;
+  margin-top: 12px;
+  color: var(--mute);
+}
+h3 {
+  font: 700 1.3rem/1.2 var(--display);
+  letter-spacing: 0.01em;
+}
+
+/* ---------------------------------------------------------------- telas */
+
+.shots-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-bottom: 18px;
+}
+.shots-tabs button {
+  padding: 9px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--mute);
+  font: 600 15px/1.2 var(--text);
+  cursor: pointer;
+}
+.shots-tabs button:hover {
+  color: var(--ink);
+}
+.shots-tabs button[aria-selected="true"] {
+  border-bottom-color: var(--cyan);
+  color: var(--ink);
+}
+.shots-panel img {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.shots-caption {
+  max-width: 44em;
+  margin-top: 16px;
+  color: var(--mute);
+}
+
+/* ---------------------------------------------------------------- o que ele faz */
+
+.moments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 56px);
+}
+.moment {
+  padding-top: 18px;
+  border-top: 2px solid var(--cyan);
+}
+.moment dl {
+  margin-top: 18px;
+}
+.moment dt {
+  margin-top: 18px;
+  font-weight: 650;
+}
+.moment dd {
+  margin-top: 3px;
+  color: var(--mute);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------------- como confere */
+
+.proof {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 72px);
+}
+.steps {
+  counter-reset: passo;
+}
+.steps li {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  counter-increment: passo;
+}
+.steps li:first-child {
+  padding-top: 0;
+}
+.steps li::before {
+  content: counter(passo);
+  color: var(--cyan);
+  font: 700 2.1rem/1 var(--display);
+}
+.steps p {
+  grid-column: 2;
+  max-width: 36em;
+  margin-top: 6px;
+  color: var(--mute);
+  font-size: 16px;
+}
+
+.never {
+  padding: 24px 26px 26px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+.never ul {
+  margin-top: 14px;
+}
+.never li {
+  position: relative;
+  padding: 9px 0 9px 26px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.never li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 1.05em;
+  width: 12px;
+  height: 2px;
+  background: var(--orange);
+}
+.never-test {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------------- baixar */
+
+.files {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.file {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 22px 22px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+.file.is-mine {
+  border-color: var(--cyan);
+}
+.file-mine-note {
+  margin-bottom: 8px;
+  color: var(--cyan);
+  font-size: 14px;
+  font-weight: 600;
+}
+.file-req {
+  margin: 4px 0 18px;
+  color: var(--mute);
+  font-size: 15px;
+}
+.file .btn-primary {
+  font-size: 16px;
+}
+.file:not(.is-mine) .btn-primary {
+  background: var(--panel-2);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.file:not(.is-mine) .btn-primary:hover {
+  box-shadow: inset 0 0 0 1px var(--mute);
+}
+.file-name {
+  margin-top: 16px;
+  color: var(--mute);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.hash {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  width: 100%;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.hash-label {
+  color: var(--mute);
+}
+.hash code {
+  flex: 1 1 100%;
+  color: var(--ink);
+  font: 12px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+.copy {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cyan);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.files-more {
+  margin-top: 18px;
+  font-size: 15px;
+}
+
+.first-run {
+  margin-top: clamp(36px, 5vw, 56px);
+  padding-top: clamp(28px, 4vw, 40px);
+  border-top: 1px solid var(--line);
+}
+.first-run-why {
+  max-width: 44em;
+  margin-top: 10px;
+  color: var(--mute);
+}
+.first-run-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: 26px;
+}
+h4 {
+  font: 650 1rem/1.3 var(--text);
+}
+.first-run-cols ol {
+  margin-top: 10px;
+  padding-left: 1.3em;
+  list-style: decimal;
+  color: var(--mute);
+  font-size: 16px;
+}
+.first-run-cols li {
+  padding: 4px 0 4px 4px;
+}
+.first-run-cols strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.verify {
+  margin-top: 26px;
+}
+.verify p {
+  margin-top: 12px;
+  color: var(--mute);
+  font-size: 16px;
+}
+pre {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  overflow-x: auto;
+  font: 13px/1.5 var(--mono);
+}
+
+/* ---------------------------------------------------------------- novidades */
+
+.log li {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  gap: 6px 32px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.log li:first-child {
+  padding-top: 0;
+}
+.log time {
+  display: block;
+  margin-top: 4px;
+  color: var(--mute);
+  font: 400 15px/1.4 var(--text);
+  letter-spacing: 0;
+}
+.log p {
+  max-width: 40em;
+  color: var(--mute);
+}
+
+/* ---------------------------------------------------------------- dúvidas */
+
+.faq {
+  max-width: 46em;
+}
+details {
+  border-bottom: 1px solid var(--line);
+}
+summary {
+  padding: 16px 28px 16px 0;
+  font-weight: 650;
+  cursor: pointer;
+  list-style-position: outside;
+}
+.faq details p {
+  padding-bottom: 16px;
+  color: var(--mute);
+}
+.faq details p + p {
+  margin-top: -6px;
+}
+.verify summary {
+  padding-top: 0;
+  color: var(--cyan);
+  font-weight: 600;
+}
+.verify {
+  border-bottom: 0;
+}
+
+/* ---------------------------------------------------------------- rodapé */
+
+.foot {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 32px var(--gutter) 56px;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 14px;
+}
+.foot p + p {
+  margin-top: 6px;
+}
+
+/* ---------------------------------------------------------------- telas menores */
+
+@media (max-width: 940px) {
+  .hero,
+  .proof {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .moments,
+  .files {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .moments {
+    gap: 36px;
+  }
+}
+
+@media (max-width: 700px) {
+  body {
+    font-size: 16px;
+  }
+  .top-nav {
+    display: none;
+  }
+  .top .btn-quiet {
+    margin-left: auto;
+  }
+  .first-run-cols,
+  .log li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ledger-decks,
+  .ledger-rows li,
+  .ledger-verdict {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .ledger-rows li {
+    grid-template-columns: minmax(0, 1fr) 7.2em;
+    font-size: 12px;
+  }
+  .ledger-replay {
+    margin-left: 16px;
+  }
+  /* sem espaço para o fio entre os dois nomes: ficam lado a lado */
+  .ledger-decks {
+    grid-template-columns: 1fr 1fr;
+  }
+  .deck-wire {
+    display: none;
+  }
+  .cta .btn-primary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ledger.is-running .deck-wire {
+    animation: none;
+  }
+  .btn,
+  .ledger-rows .path {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------- imagem de compartilhamento (?og=1): só o topo, em 1200 x 630 */
+
+.og-brand {
+  display: none;
+}
+.og .og-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 30px;
+  font: 700 2rem/1 var(--display);
+}
+.og .top,
+.og .band,
+.og .foot,
+.og .cta,
+.og .ledger-replay {
+  display: none;
+}
+.og .hero {
+  width: 1200px;
+  height: 630px;
+  max-width: none;
+  padding: 56px 64px;
+  gap: 56px;
+}
+.og h1 {
+  font-size: 5.3rem;
+}
