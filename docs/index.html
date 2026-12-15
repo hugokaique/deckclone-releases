@@ -6,7 +6,7 @@
     <title>Deck Clone: copie e confira pendrives de DJ do Rekordbox</title>
     <meta
       name="description"
-      content="App gratuito para Windows e Mac que copia o pendrive exportado pelo Rekordbox, relê cada arquivo da cópia e confere com o original. Também compara discos, acrescenta playlists e checa o pendrive antes da festa."
+      content="App gratuito para Windows, Mac e Linux que copia o pendrive exportado pelo Rekordbox, relê cada arquivo da cópia e confere com o original. Também compara discos, acrescenta playlists e checa o pendrive antes da festa."
     />
     <!-- Só o próprio site e a API pública do GitHub. Sem scripts embutidos, sem formulários, sem molduras; Trusted Types
          impede que algum texto vindo de fora vire HTML. -->
@@ -20,7 +20,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:title" content="Deck Clone: pendrives de DJ sem susto" />
-    <meta property="og:description" content="Copia o pendrive do Rekordbox, relê cada arquivo e só diz que está pronto quando a cópia confere com o original. Para Windows e Mac." />
+    <meta property="og:description" content="Copia o pendrive do Rekordbox, relê cada arquivo e só diz que está pronto quando a cópia confere com o original. Para Windows, Mac e Linux." />
     <meta property="og:url" content="https://deckclone.com.br/" />
     <meta property="og:image" content="https://deckclone.com.br/img/og.png" />
     <meta property="og:image:width" content="1200" />
@@ -42,7 +42,7 @@
         "url": "https://deckclone.com.br/",
         "image": "https://deckclone.com.br/img/og.png",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Windows 10, Windows 11, macOS",
+        "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
         "inLanguage": "pt-BR",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
       }
@@ -448,7 +448,7 @@
               </div>
             </div>
 
-            <!-- Linux: ainda não há versão. Se a release trouxer um .AppImage, o app.js mostra o bloco de baixar. -->
+            <!-- Linux: se a release trouxer um .AppImage, o app.js troca os blocos data-linux-soon pelos data-linux-ready (aqui e nas Dúvidas). -->
             <div class="panel" id="painel-linux" role="tabpanel" aria-labelledby="tab-linux">
               <div class="panel-main" data-linux-soon>
                 <h3 class="panel-title">Ainda não tem versão para Linux</h3>
@@ -456,6 +456,7 @@
               </div>
               <div class="panel-main" data-linux-ready hidden>
                 <h3 class="panel-title">Linux, 64 bits (AppImage)</h3>
+                <p class="panel-note">Para Linux com área de trabalho: Ubuntu, Mint, Debian, Fedora e outros. Ainda sem a imagem do pendrive inteiro e sem renomear o disco de destino.</p>
                 <div class="panel-actions">
                   <a class="btn btn-primary btn-big" data-dl="linux" href="#baixar">
                     <svg class="ic" aria-hidden="true"><use href="#i-down" /></svg>Baixar o AppImage
@@ -504,6 +505,12 @@
           <!-- Os textos abaixo valem como estão; o app.js junta a lista com as versões publicadas no GitHub, então uma versão
                nova aparece sozinha (com as notas que estiverem na release). -->
           <ol class="log" id="log">
+            <!-- texto pronto para a 0.15.0: fica escondido até a API do GitHub listar a versão (a data vem de lá) -->
+            <li data-version="0.15.0" hidden>
+              <p class="log-v">0.15.0</p>
+              <time></time>
+              <p class="log-text">Versão para Linux: um AppImage de 64 bits, com a cópia, a conferência, as comparações e o ejetar. No Linux ainda não tem a imagem do pendrive inteiro nem o renomear o disco de destino.</p>
+            </li>
             <li data-version="0.14.0">
               <p class="log-v">0.14.0</p>
               <time datetime="2026-12-10">10 de dezembro de 2026</time>
@@ -584,7 +591,8 @@
             <details>
               <summary>Tem para Linux ou para o celular?</summary>
               <div class="faq-body">
-                <p>Para Linux ainda não, mas está nos planos: quando sair, aparece na seção Baixar. No celular não dá, porque o app precisa do computador onde o pendrive está conectado.</p>
+                <p data-linux-soon>Para Linux ainda não, mas está nos planos: quando sair, aparece na seção Baixar. No celular não dá, porque o app precisa do computador onde o pendrive está conectado.</p>
+                <p data-linux-ready hidden>Para Linux tem: um AppImage de 64 bits, na seção Baixar. Lá ainda faltam duas coisas, a imagem do pendrive inteiro e o renomear o disco de destino. No celular não dá, porque o app precisa do computador onde o pendrive está conectado.</p>
               </div>
             </details>
             <details>
