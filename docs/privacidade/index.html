@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacidade: Deck Clone</title>
+    <meta name="description" content="O que o site e o app Deck Clone fazem com os seus dados: sem cadastro, sem cookies, sem rastreadores. As únicas conexões são com o GitHub." />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0d12" />
+    <link rel="canonical" href="https://deckclone.com.br/privacidade/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://deckclone.com.br/privacidade/" />
+    <link rel="alternate" hreflang="en" href="https://deckclone.com.br/en/privacy/" />
+    <link rel="alternate" hreflang="x-default" href="https://deckclone.com.br/privacidade/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png" />
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" />
+    <link rel="preload" href="../fonts/BebasNeue-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="top">
+      <a class="brand" href="../">
+        <img src="../img/logo-128.png" alt="" width="30" height="30" />
+        <span>Deck Clone</span>
+      </a>
+      <a class="lang" href="../en/privacy/" hreflang="en" lang="en" title="English version">EN</a>
+      <a class="btn btn-quiet btn-small" href="../#baixar">Baixar</a>
+    </header>
+
+    <main id="conteudo" class="doc">
+      <div class="wrap">
+        <h1>Privacidade</h1>
+        <p class="doc-lede">O Deck Clone não tem cadastro, não coleta dados e não manda as suas músicas para lugar nenhum. Esta página conta cada conexão que o site e o app fazem.</p>
+
+        <section aria-labelledby="site">
+          <h2 id="site">O site</h2>
+          <ul>
+            <li>Não usa cookies, rastreadores, anúncios nem ferramentas de estatística.</li>
+            <li>A letra dos títulos e as imagens ficam no próprio site: abrir a página não faz o seu navegador falar com o Google nem com redes de anúncios.</li>
+            <li>
+              O site fica no GitHub Pages. Como qualquer servidor, o GitHub recebe o endereço IP de quem visita. O que o GitHub faz com isso está na
+              <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement">declaração de privacidade do GitHub</a>.
+            </li>
+            <li>
+              Ao abrir a página inicial, o navegador pergunta à API pública do GitHub a lista de versões do Deck Clone, para mostrar a mais recente, os tamanhos dos arquivos e as novidades. O resumo dessa
+              resposta fica guardado no seu próprio navegador por 30 minutos, com o nome <code>deckclone-releases-v1</code>, e não vai para nenhum outro lugar.
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="app">
+          <h2 id="app">O app</h2>
+          <ul>
+            <li>Roda inteiro no seu computador. Não tem conta, cadastro nem telemetria.</li>
+            <li>
+              A única conexão que ele faz é com o GitHub, para saber se saiu uma versão nova e, quando sai, baixar a atualização. Nessa consulta o GitHub recebe o endereço IP do computador, como em qualquer
+              acesso à internet. As suas músicas, playlists e os nomes dos seus pendrives não saem do computador.
+            </li>
+            <li>Os relatórios e o registro do que aconteceu (os logs) ficam numa pasta do seu computador. Eles só saem de lá se você mesmo mandar para alguém.</li>
+            <li>Antes de trocar a biblioteca do Rekordbox de um pendrive, o app guarda a antiga em <strong>Documentos / Deck Clone / Bibliotecas guardadas</strong>, também no seu computador.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="dados">
+          <h2 id="dados">Os seus dados</h2>
+          <p>Como o Deck Clone não coleta dados pessoais, não existe cadastro para apagar nem informação sua guardada por nós.</p>
+          <p>Para tirar o app do computador, basta desinstalar. Os backups e as bibliotecas guardadas ficam nas pastas do seu computador e dos seus discos, e você apaga quando quiser.</p>
+        </section>
+
+        <p class="doc-updated">Atualizada em 21 de dezembro de 2026.</p>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-inner">
+        <a class="brand" href="../">
+          <img src="../img/logo-128.png" alt="" width="26" height="26" />
+          <span>Deck Clone</span>
+        </a>
+        <nav class="foot-nav" aria-label="Links do rodapé">
+          <a href="../#baixar">Baixar</a>
+          <a href="https://github.com/hugokaique/deckclone-releases/releases">Todas as versões</a>
+          <a href="../en/privacy/" hreflang="en" lang="en">English</a>
+        </nav>
+        <p class="foot-note">Gratuito. Feito por Hugo, 2026. Rekordbox, CDJ e XDJ são marcas da AlphaTheta Corporation; este projeto não tem relação com a AlphaTheta nem com a Pioneer DJ.</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deck Clone: copy and verify Rekordbox DJ USB drives</title>
+    <meta
+      name="description"
+      content="Free app for Windows, Mac and Linux that copies the USB drive exported by Rekordbox, reads every file of the copy back and checks it against the original. It also compares drives, adds playlists and checks the USB drive before the gig."
+    />
+    <!-- Só o próprio site e a API pública do GitHub. Sem scripts embutidos, sem formulários, sem molduras; Trusted Types
+         impede que algum texto vindo de fora vire HTML. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0d12" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Deck Clone: DJ USB drives without the panic" />
+    <meta property="og:description" content="Copies the Rekordbox USB drive, reads every file back and only says it's done when the copy matches the original. For Windows, Mac and Linux." />
+    <meta property="og:url" content="https://deckclone.com.br/en/" />
+    <meta property="og:image" content="https://deckclone.com.br/img/og-en.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://deckclone.com.br/en/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://deckclone.com.br/" />
+    <link rel="alternate" hreflang="en" href="https://deckclone.com.br/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://deckclone.com.br/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png" />
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" />
+    <link rel="alternate" type="application/atom+xml" title="New Deck Clone versions" href="https://github.com/hugokaique/deckclone-releases/releases.atom" />
+    <link rel="preconnect" href="https://api.github.com" crossorigin />
+    <link rel="preload" href="../fonts/BebasNeue-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Deck Clone",
+        "description": "Copies the USB drive exported by Rekordbox, reads every file of the copy back and checks it against the original.",
+        "url": "https://deckclone.com.br/en/",
+        "image": "https://deckclone.com.br/img/og-en.png",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
+        "inLanguage": "en",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Skip to content</a>
+
+    <!-- ícones usados mais de uma vez -->
+    <svg width="0" height="0" class="sprite" aria-hidden="true">
+      <symbol id="i-win" viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h8.4v8.4H3zM12.6 3H21v8.4h-8.4zM3 12.6h8.4V21H3zM12.6 12.6H21V21h-8.4z" /></symbol>
+      <symbol id="i-mac" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" /></symbol>
+      <symbol id="i-linux" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m4 17 6-6-6-6M12 19h8" /></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m-5-5 5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></symbol>
+    </svg>
+
+    <header class="top" id="cabecalho">
+      <a class="brand" href="#topo">
+        <img src="../img/logo-128.png" alt="" width="30" height="30" />
+        <span>Deck Clone</span>
+      </a>
+      <nav class="top-nav" aria-label="Page sections">
+        <a href="#telas">Screens</a>
+        <a href="#situacoes">When to use it</a>
+        <a href="#recursos">Features</a>
+        <a href="#conferencia">How it checks</a>
+        <a href="#duvidas">Questions</a>
+      </nav>
+      <a class="lang" href="../" hreflang="pt-BR" lang="pt-BR" title="Versão em português">PT</a>
+      <a class="btn btn-quiet btn-small" href="#baixar">Download</a>
+    </header>
+
+    <main id="conteudo">
+      <!-- ============================================================ topo -->
+      <section class="hero" id="topo">
+        <div class="wrap">
+          <!-- só aparece na imagem de compartilhamento (?og=1) -->
+          <p class="og-brand" aria-hidden="true"><img src="../img/logo-128.png" alt="" width="52" height="52" /> Deck Clone</p>
+
+          <h1 class="hero-title"><span class="line"><span>DJ USB drives</span></span> <span class="line"><span>without the panic.</span></span></h1>
+
+          <div class="hero-row">
+            <p class="lede">Deck Clone copies the USB drive you exported from Rekordbox, reads every file of the copy back and only says it's done when the copy matches the original.</p>
+
+            <div class="cta">
+              <div class="os-buttons" id="os-buttons">
+                <a class="btn os-btn is-primary" data-os="win" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.16.0/DeckClone-Setup-0.16.0.exe">
+                  <svg class="ic" aria-hidden="true"><use href="#i-win" /></svg>
+                  <span><span class="os-verb">Download for </span>Windows</span>
+                </a>
+                <a class="btn os-btn" data-os="mac" href="#baixar">
+                  <svg class="ic" aria-hidden="true"><use href="#i-mac" /></svg>
+                  <span><span class="os-verb">Download for </span>Mac</span>
+                </a>
+                <a class="btn os-btn" data-os="linux" href="#baixar">
+                  <svg class="ic" aria-hidden="true"><use href="#i-linux" /></svg>
+                  <span><span class="os-verb">Download for </span>Linux</span>
+                  <span class="soon" data-linux-soon hidden>soon</span>
+                </a>
+              </div>
+              <button class="btn btn-primary share" id="dl-share" type="button" hidden>Send the link to your computer</button>
+              <p class="cta-meta" id="dl-meta">Version 0.16.0, December 17, 2026. 108 MB, free. Windows 10 or 11.</p>
+            </div>
+          </div>
+
+          <!-- A cópia vista como a forma de onda do pendrive: cada barra é uma música. Primeiro tudo é gravado, depois relido;
+               a biblioteca do Rekordbox entra por último, de uma vez. -->
+          <figure class="wave" id="wave">
+            <div class="wave-head">
+              <p class="wave-deck"><span>Original</span> <strong>ELETRONICAS</strong></p>
+              <p class="wave-deck wave-deck-copy"><span>Copy</span> <strong>RESERVA</strong></p>
+            </div>
+            <div class="wave-stage">
+              <canvas id="wave-canvas" aria-hidden="true"></canvas>
+              <span class="wave-lib" id="wave-lib" aria-hidden="true">library</span>
+            </div>
+            <figcaption class="wave-foot">
+              <span class="wave-status" id="wave-status">Done: 11,007 of 11,007 files identical to the original. The Rekordbox library went in last, all at once.</span>
+              <span class="wave-count" id="wave-count" aria-hidden="true"></span>
+              <span class="wave-legend" aria-hidden="true"><i class="key key-write"></i>written <i class="key key-check"></i>verified</span>
+              <button class="wave-replay" id="wave-replay" type="button" hidden>Watch again</button>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============================================================ telas -->
+      <section class="sec sec-band" id="telas" aria-labelledby="telas-titulo">
+        <div class="wrap">
+          <h2 class="sec-title" id="telas-titulo">The screens you'll use most</h2>
+
+          <div class="tour">
+            <div class="tour-list" role="tablist" aria-orientation="vertical" aria-label="App screens">
+              <button role="tab" type="button" id="tab-copiar" aria-controls="tour-frame" aria-selected="true" data-shot="copiar">
+                <span class="tour-name">Copy</span>
+                <span class="tour-text"><span>Choose where to copy from and to. Before starting, the app measures the speed of both USB drives and tells you how long the copy and the check will take.</span></span>
+              </button>
+              <button role="tab" type="button" id="tab-conferindo" aria-controls="tour-frame" aria-selected="false" tabindex="-1" data-shot="conferindo">
+                <span class="tour-name">Verify</span>
+                <span class="tour-text"><span>After writing, the app reads the destination back and compares it with the source. You can cancel: running it again picks up where it stopped, and nothing is erased.</span></span>
+              </button>
+              <button role="tab" type="button" id="tab-checar-gig" aria-controls="tour-frame" aria-selected="false" tabindex="-1" data-shot="checar-gig">
+                <span class="tour-name">Gig check</span>
+                <span class="tour-text"><span>A verdict before you leave home: USB drive format, a read of every file, the library, and tracks that ended up outside the playlists.</span></span>
+              </button>
+              <button role="tab" type="button" id="tab-comparar-discos" aria-controls="tour-frame" aria-selected="false" tabindex="-1" data-shot="comparar-discos">
+                <span class="tour-name">Compare two drives</span>
+                <span class="tour-text"><span>What's missing on each drive, already marked to copy. When both have a Rekordbox library, the tracks go into it with their analysis and artwork.</span></span>
+              </button>
+              <button role="tab" type="button" id="tab-biblioteca" aria-controls="tour-frame" aria-selected="false" tabindex="-1" data-shot="biblioteca">
+                <span class="tour-name">Library</span>
+                <span class="tour-text"><span>The playlists and tracks as Rekordbox exported them, with the full title, plus a warning for tracks with no file.</span></span>
+              </button>
+            </div>
+
+            <figure class="tour-shot">
+              <div class="tour-frame" id="tour-frame" role="tabpanel" aria-labelledby="tab-copiar">
+                <img
+                  class="is-on"
+                  data-shot="copiar"
+                  src="../img/copiar-1360.webp"
+                  srcset="../img/copiar-1360.webp 1360w, ../img/copiar.webp 2720w"
+                  sizes="(max-width: 1020px) 100vw, 780px"
+                  width="1360"
+                  height="850"
+                  alt="The Copiar pendrive screen (copy USB drive): the ELETRONICAS USB drive chosen as the source, KINGSTON as the destination, and the estimated copy time."
+                />
+                <img
+                  data-shot="conferindo"
+                  src="../img/conferindo-1360.webp"
+                  srcset="../img/conferindo-1360.webp 1360w, ../img/conferindo.webp 2720w"
+                  sizes="(max-width: 1020px) 100vw, 780px"
+                  width="1360"
+                  height="850"
+                  loading="lazy"
+                  aria-hidden="true"
+                  alt="The copy in progress, at the Conferindo o conteúdo step (verifying the contents), with files, data, speed and time remaining."
+                />
+                <img
+                  data-shot="checar-gig"
+                  src="../img/checar-gig-1360.webp"
+                  srcset="../img/checar-gig-1360.webp 1360w, ../img/checar-gig.webp 2720w"
+                  sizes="(max-width: 1020px) 100vw, 780px"
+                  width="1360"
+                  height="850"
+                  loading="lazy"
+                  aria-hidden="true"
+                  alt="The Checar para a gig screen (check for the gig) with the verdict &quot;Pode tocar, com ressalvas&quot; (OK to play, with caveats) and the list of what was checked."
+                />
+                <img
+                  data-shot="comparar-discos"
+                  src="../img/comparar-discos-1360.webp"
+                  srcset="../img/comparar-discos-1360.webp 1360w, ../img/comparar-discos.webp 2720w"
+                  sizes="(max-width: 1020px) 100vw, 780px"
+                  width="1360"
+                  height="850"
+                  loading="lazy"
+                  aria-hidden="true"
+                  alt="The Comparar dois discos screen (compare two drives): how many tracks are on each drive, how many are on both, and how many are missing from each."
+                />
+                <img
+                  data-shot="biblioteca"
+                  src="../img/biblioteca-1360.webp"
+                  srcset="../img/biblioteca-1360.webp 1360w, ../img/biblioteca.webp 2720w"
+                  sizes="(max-width: 1020px) 100vw, 780px"
+                  width="1360"
+                  height="850"
+                  loading="lazy"
+                  aria-hidden="true"
+                  alt="The Biblioteca screen (library) with the USB drive's playlists and the track list."
+                />
+              </div>
+              <p class="tour-caption" id="tour-caption" aria-hidden="true"></p>
+              <figcaption class="tour-note">Real screens from the app, with a sample USB drive. The app is in Brazilian Portuguese.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ quando usar -->
+      <!-- Situações de DJ, cada uma com o caminho no app. Só o que o app já faz hoje. -->
+      <section class="sec" id="situacoes" aria-labelledby="situacoes-titulo">
+        <div class="wrap">
+          <h2 class="sec-title" id="situacoes-titulo">When it helps</h2>
+
+          <ol class="cases">
+            <li class="case">
+              <h3>Before the gig</h3>
+              <div class="case-body">
+                <p>Make your spare USB drive identical to the main one. The first time, everything goes over; after that, anything already identical is skipped, and only what changed is written and verified. With a hub, up to five USB drives get written in one pass.</p>
+                <p class="where"><span>In the app:</span> Clonar / Backup ("Clone / Backup"), with <strong>Copiar também para</strong> ("also copy to")</p>
+              </div>
+            </li>
+            <li class="case">
+              <h3>You lost or broke your USB drive</h3>
+              <div class="case-body">
+                <p>With a backup saved on a hard drive or on your computer, you build another USB drive identical to the one that's gone, with playlists, cues and analysis, ready for the CDJ. You don't need Rekordbox or the computer that holds your collection.</p>
+                <p class="where"><span>In the app:</span> Clonar / Backup, with <strong>Backup numa pasta datada</strong> ("backup in a dated folder") and then <strong>Usar uma pasta (restaurar backup)</strong> ("use a folder (restore backup)")</p>
+              </div>
+            </li>
+            <li class="case">
+              <h3>Just tonight's playlists</h3>
+              <div class="case-body">
+                <p>On a smaller USB drive, take only what you'll play. Tick the playlists: their tracks go, with their analysis and the Rekordbox library. On the CDJ the other playlists stay in the list, and the tracks left out show up as missing files.</p>
+                <p class="where"><span>In the app:</span> Clonar / Backup, choosing <strong>Por playlists</strong> ("by playlists")</p>
+              </div>
+            </li>
+            <li class="case">
+              <h3>The USB drive started failing</h3>
+              <div class="case-body">
+                <p>The gig check reads every file and points out the unreadable or slow ones, which are a sign of wear. If the USB drive is already throwing errors, the image copies the disk sector by sector, retries the bad spots and tells you which tracks were hit.</p>
+                <p class="where"><span>In the app:</span> <strong>Checar para a gig</strong> ("check for the gig") and <strong>Imagem do pendrive</strong> ("USB drive image"; the image works only on Windows and Mac)</p>
+              </div>
+            </li>
+            <li class="case">
+              <h3>Playlists as folders, for listening</h3>
+              <div class="case-body">
+                <p>Each playlist becomes a regular folder on your PC or on a hard drive, with the tracks inside, to play in any player or take somewhere else. You can number the tracks in playlist order.</p>
+                <p class="where"><span>In the app:</span> Biblioteca ("library"), under <strong>Copiar playlists como pastas</strong> ("copy playlists as folders")</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============================================================ recursos -->
+      <section class="sec" id="recursos" aria-labelledby="recursos-titulo">
+        <div class="wrap">
+          <h2 class="sec-title" id="recursos-titulo">For the rest of the week</h2>
+
+          <div class="feat-group">
+            <h3>For getting organized</h3>
+            <dl>
+              <div>
+                <dt>Clone to several drives</dt>
+                <dd>Writes the main USB drive, the spare and a backup on your hard drive in one pass, reading the source only once. Each destination is verified.</dd>
+              </div>
+              <div>
+                <dt>Acrescentar playlists ("add playlists")</dt>
+                <dd>Takes playlists from one USB drive to another that already has its own library, with the tracks in the same order, without cloning everything again.</dd>
+              </div>
+              <div>
+                <dt>Juntar playlists repetidas ("merge duplicate playlists")</dt>
+                <dd>Merges "Black" and "Black (1)", which Rekordbox 7.3 creates when the two libraries on the USB drive don't match.</dd>
+              </div>
+              <div>
+                <dt>Compare with your PC</dt>
+                <dd>Finds what's on the USB drive but not on the computer, and points out tracks that lost their file.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="feat-group">
+            <h3>When the USB drive gives errors</h3>
+            <dl>
+              <div>
+                <dt>Health test</dt>
+                <dd>Reads every file and points out the unreadable or slow ones, which are a sign of a wearing USB drive.</dd>
+              </div>
+              <div>
+                <dt>Imagem do pendrive ("USB drive image")</dt>
+                <dd>Copies the disk sector by sector into a file on your PC, slowly re-reads the spots with errors and tells you which tracks were hit.</dd>
+              </div>
+              <div>
+                <dt>Verificar cópia ("verify copy")</dt>
+                <dd>Re-checks a USB drive or backup without needing the original, using the record the copy left on it.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ outros jeitos de copiar -->
+      <section class="sec sec-band" id="comparar" aria-labelledby="comparar-titulo">
+        <div class="wrap">
+          <h2 class="sec-title" id="comparar-titulo">What if I copy it another way?</h2>
+          <p class="sec-lead">You can make a backup without Deck Clone. The difference shows up when something goes wrong along the way.</p>
+
+          <div class="versus">
+            <section class="versus-col" aria-labelledby="vs-arrastar">
+              <h3 id="vs-arrastar">Dragging in Explorer or Finder</h3>
+              <ul>
+                <li>Nobody reads the copy back: a file that arrived damaged only shows up when you play it.</li>
+                <li>If it stops halfway, the Rekordbox library can be left half-written on the USB drive.</li>
+                <li>On a Mac, Finder also scatters "._" files across the USB drive.</li>
+              </ul>
+            </section>
+            <section class="versus-col" aria-labelledby="vs-exportar">
+              <h3 id="vs-exportar">Exporting again from Rekordbox</h3>
+              <ul>
+                <li>You need the computer that holds your collection, and time to export everything again.</li>
+                <li>The new USB drive comes out as the collection is today, not as the USB drive was.</li>
+              </ul>
+            </section>
+            <section class="versus-col is-ours" aria-labelledby="vs-deckclone">
+              <h3 id="vs-deckclone">With Deck Clone</h3>
+              <ul>
+                <li>Copies the USB drive as it is, without needing Rekordbox or the collection.</li>
+                <li>Reads every file of the copy back and rewrites whatever comes out different.</li>
+                <li>Puts the library last: if the copy stops, the one on the destination stays as it was.</li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ como confere -->
+      <section class="sec" id="conferencia" aria-labelledby="conferencia-titulo">
+        <div class="wrap">
+          <h2 class="sec-title" id="conferencia-titulo">Why the copy never stops halfway</h2>
+          <p class="sec-lead">In Deck Clone, a copy only finishes after it has been read back, in these five steps.</p>
+
+          <ol class="steps">
+            <li class="step">
+              <div class="step-text">
+                <h3><span class="step-n">1</span>Plan</h3>
+                <p>The app compares source and destination, works out the space and time, and warns you about what could go wrong. With Rekordbox open it refuses to copy, because Rekordbox writes by itself to connected USB drives.</p>
+              </div>
+              <div class="step-shot is-wide">
+                <img src="../img/etapa-plano.webp" width="1025" height="109" loading="lazy" alt="Excerpt of the Copiar screen (copy): 11,007 files, 2.9 GB to write, 57.7 GB free on the destination and an estimated time of about 30 minutes, with the measured speed of both USB drives." />
+              </div>
+            </li>
+            <li class="step" data-tone="write">
+              <div class="step-text">
+                <h3><span class="step-n">2</span>Tracks and analysis</h3>
+                <p>Each file goes to a temporary name and only gets its final name once it's complete. An interrupted copy never leaves a half-written file.</p>
+              </div>
+              <div class="step-shot">
+                <img src="../img/etapa-copiando.webp" width="480" height="138" loading="lazy" alt="Excerpt of the copy screen: Copiando ELETRONICAS para F: (copying ELETRONICAS to F:), with the phases Lendo a lista de arquivos (reading the file list) and Copiando (copying) done and Conferindo o conteúdo (verifying the contents) in progress." />
+              </div>
+            </li>
+            <li class="step" data-tone="check">
+              <div class="step-text">
+                <h3><span class="step-n">3</span>Read-back</h3>
+                <p>The destination is read back and its contents compared with the source. Whatever comes out different is written again.</p>
+              </div>
+              <div class="step-shot is-wide">
+                <img src="../img/etapa-releitura.webp" width="1020" height="124" loading="lazy" alt="Excerpt of the copy screen: Conferindo o conteúdo (verifying the contents), 77%, 8,530 of 11,007 files, 11.3 of 14.6 GB, at 38 MB/s." />
+              </div>
+            </li>
+            <li class="step" data-tone="check">
+              <div class="step-text">
+                <h3><span class="step-n">4</span>Library last</h3>
+                <p>The Rekordbox library goes in all at once, after everything else has been verified. If the copy stopped earlier, the library on the destination stays as it was.</p>
+              </div>
+              <div class="step-shot step-files" aria-label="The two Rekordbox library files, which go in last">
+                <p><span>PIONEER/rekordbox/export.pdb</span><span>last</span></p>
+                <p><span>PIONEER/rekordbox/exportLibrary.db</span><span>last</span></p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-text">
+                <h3><span class="step-n">5</span>Record</h3>
+                <p>The copy leaves a record on the USB drive. With it you can re-check later, without the original, even after ejecting and reconnecting.</p>
+              </div>
+              <div class="step-shot">
+                <img src="../img/etapa-registro.webp" width="220" height="52" loading="lazy" alt="App menu item: Verificar cópia (verify copy), re-check using the manifest." />
+              </div>
+            </li>
+          </ol>
+
+          <div class="proof-foot">
+            <div class="never">
+              <h3>What it doesn't do</h3>
+              <ul>
+                <li>It doesn't write to the source USB drive.</li>
+                <li>It doesn't format any disk.</li>
+                <li>It doesn't erase anything on the destination. The only swap is the Rekordbox library, and the old one is saved on your computer first.</li>
+                <li>It doesn't send anything to the internet. The only connection is to find out whether a new version is out.</li>
+              </ul>
+            </div>
+            <p class="field-test"><strong>14,268 files and 14 GB</strong> checked out 100% identical in the first real clone between two USB drives, even after ejecting and reconnecting.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ baixar -->
+      <section class="sec sec-band" id="baixar" aria-labelledby="baixar-titulo">
+        <div class="wrap">
+          <h2 class="sec-title" id="baixar-titulo">Download</h2>
+          <p class="sec-meta" id="dl-version" data-version="0.16.0" data-date="2026-12-17T19:42:36Z">Version 0.16.0, released on December 17, 2026. Free, no sign-up. Once installed, the app updates itself.</p>
+          <p class="sec-meta" id="dl-count" hidden></p>
+
+          <div class="platforms" role="tablist" aria-label="Your computer's system">
+            <span class="platforms-pill" aria-hidden="true"></span>
+            <button role="tab" type="button" id="tab-win" aria-controls="painel-win" aria-selected="true" data-os="win">
+              <svg class="ic" aria-hidden="true"><use href="#i-win" /></svg>Windows
+            </button>
+            <button role="tab" type="button" id="tab-mac" aria-controls="painel-mac" aria-selected="false" tabindex="-1" data-os="mac">
+              <svg class="ic" aria-hidden="true"><use href="#i-mac" /></svg>Mac
+            </button>
+            <button role="tab" type="button" id="tab-linux" aria-controls="painel-linux" aria-selected="false" tabindex="-1" data-os="linux">
+              <svg class="ic" aria-hidden="true"><use href="#i-linux" /></svg>Linux
+            </button>
+          </div>
+
+          <div class="panels" id="panels">
+            <!-- Windows -->
+            <div class="panel" id="painel-win" role="tabpanel" aria-labelledby="tab-win">
+              <div class="panel-main">
+                <h3 class="panel-title">Windows 10 or 11, 64-bit</h3>
+                <div class="panel-actions">
+                  <a class="btn btn-primary btn-big" data-dl="win" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.16.0/DeckClone-Setup-0.16.0.exe">
+                    <svg class="ic" aria-hidden="true"><use href="#i-down" /></svg>Download the installer
+                  </a>
+                </div>
+                <dl class="facts">
+                  <div>
+                    <dt>File</dt>
+                    <dd><span data-file="win">DeckClone-Setup-0.16.0.exe</span>, <span data-size="win">108 MB</span></dd>
+                  </div>
+                  <div class="sha">
+                    <dt>SHA-256</dt>
+                    <dd><code data-sha="win">00599098d478bd2492b7e4cff30ff1615bcd06b1a946f0f3892961cfa9c15e2b</code> <button type="button" class="copy" data-copy="win">Copy</button></dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="panel-help">
+                <h4>The first time you open it</h4>
+                <p>Deck Clone doesn't have a developer certificate yet, which costs money every year. That's why Windows shows a warning the first time. It's expected.</p>
+                <ol>
+                  <li>Open the installer. "Windows protected your PC" appears.</li>
+                  <li>Click <strong>More info</strong>.</li>
+                  <li>Click <strong>Run anyway</strong>.</li>
+                </ol>
+                <details class="verify">
+                  <summary>Check the SHA-256 of the downloaded file</summary>
+                  <div class="verify-body">
+                    <p>In PowerShell, in your Downloads folder:</p>
+                    <pre><code id="cmd-win">Get-FileHash .\DeckClone-Setup-0.16.0.exe -Algorithm SHA256</code></pre>
+                    <p>The result must match the code next to the download button. If it's different, don't open the file: download it again from this page.</p>
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <!-- Mac -->
+            <div class="panel" id="painel-mac" role="tabpanel" aria-labelledby="tab-mac">
+              <div class="panel-main">
+                <h3 class="panel-title">macOS, with Apple Silicon or Intel</h3>
+                <div class="panel-actions">
+                  <a class="btn btn-primary btn-big" data-dl="mac-arm64" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.16.0/DeckClone-0.16.0-mac-arm64.dmg">
+                    <svg class="ic" aria-hidden="true"><use href="#i-down" /></svg>Apple Silicon
+                  </a>
+                  <a class="btn btn-quiet btn-big" data-dl="mac-x64" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.16.0/DeckClone-0.16.0-mac-x64.dmg">
+                    <svg class="ic" aria-hidden="true"><use href="#i-down" /></svg>Intel
+                  </a>
+                </div>
+                <p class="which">Not sure which? In the Apple menu, open <strong>About This Mac</strong>. If it shows an Apple chip (M1, M2, M3 or M4), it's Apple Silicon. If it shows an Intel processor, it's Intel.</p>
+                <dl class="facts">
+                  <div>
+                    <dt>Apple Silicon</dt>
+                    <dd><span data-file="mac-arm64">DeckClone-0.16.0-mac-arm64.dmg</span>, <span data-size="mac-arm64">124 MB</span></dd>
+                  </div>
+                  <div class="sha">
+                    <dt>SHA-256</dt>
+                    <dd><code data-sha="mac-arm64">e6849fadb61e4dcec631074035b70be180d7caa97809e954484d292aff2688d8</code> <button type="button" class="copy" data-copy="mac-arm64">Copy</button></dd>
+                  </div>
+                  <div>
+                    <dt>Intel</dt>
+                    <dd><span data-file="mac-x64">DeckClone-0.16.0-mac-x64.dmg</span>, <span data-size="mac-x64">131 MB</span></dd>
+                  </div>
+                  <div class="sha">
+                    <dt>SHA-256</dt>
+                    <dd><code data-sha="mac-x64">ceb2252eb9c3d23370aaa751d9e4bf5d9e3e7a94145e7b2fd8054ff4657a5310</code> <button type="button" class="copy" data-copy="mac-x64">Copy</button></dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="panel-help">
+                <h4>The first time you open it</h4>
+                <p>Without an Apple developer certificate, macOS refuses the app the first time. It's expected.</p>
+                <ol>
+                  <li>Drag Deck Clone to <strong>Applications</strong> and try to open it. macOS refuses.</li>
+                  <li>Open <strong>System Settings</strong>, then <strong>Privacy &amp; Security</strong>.</li>
+                  <li>Scroll to the message about Deck Clone and click <strong>Open Anyway</strong>.</li>
+                </ol>
+                <details class="verify">
+                  <summary>Check the SHA-256 of the downloaded file</summary>
+                  <div class="verify-body">
+                    <p>In Terminal, in your Downloads folder:</p>
+                    <pre><code id="cmd-mac">shasum -a 256 DeckClone-0.16.0-mac-arm64.dmg</code></pre>
+                    <p>The result must match the code for the file you downloaded. If it's different, don't open the file: download it again from this page.</p>
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <!-- Linux: se a release trouxer um .AppImage, o app.js troca os blocos data-linux-soon pelos data-linux-ready (aqui e nas Dúvidas). -->
+            <div class="panel" id="painel-linux" role="tabpanel" aria-labelledby="tab-linux">
+              <div class="panel-main" data-linux-soon hidden>
+                <h3 class="panel-title">There's no Linux version yet</h3>
+                <p class="panel-note">It's planned. When it's out, the download button will show up here and the <a href="https://github.com/hugokaique/deckclone-releases/releases.atom">versions feed</a> will let you know. For now, Deck Clone runs on Windows and Mac.</p>
+              </div>
+              <div class="panel-main" data-linux-ready>
+                <h3 class="panel-title">Linux, 64-bit (AppImage)</h3>
+                <p class="panel-note">For desktop Linux: Ubuntu, Mint, Debian, Fedora and others. Still without the full USB drive image and without renaming the destination disk.</p>
+                <div class="panel-actions">
+                  <a class="btn btn-primary btn-big" data-dl="linux" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.16.0/DeckClone-0.16.0-linux-x86_64.AppImage">
+                    <svg class="ic" aria-hidden="true"><use href="#i-down" /></svg>Download the AppImage
+                  </a>
+                </div>
+                <dl class="facts">
+                  <div>
+                    <dt>File</dt>
+                    <dd><span data-file="linux">DeckClone-0.16.0-linux-x86_64.AppImage</span>, <span data-size="linux">115 MB</span></dd>
+                  </div>
+                  <div class="sha">
+                    <dt>SHA-256</dt>
+                    <dd><code data-sha="linux">d038b3e8a769bf3099f0e510ebb91e97813d5cc7f2e5b298c4cafc5be70e788c</code> <button type="button" class="copy" data-copy="linux">Copy</button></dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="panel-help" data-linux-ready>
+                <h4>To open it</h4>
+                <ol>
+                  <li>Right-click the file and open <strong>Properties</strong>.</li>
+                  <li>Under <strong>Permissions</strong>, tick <strong>Allow executing file as program</strong>.</li>
+                  <li>Double-click the file to open it.</li>
+                </ol>
+                <details class="verify">
+                  <summary>Check the SHA-256 of the downloaded file</summary>
+                  <div class="verify-body">
+                    <p>In a terminal, in your Downloads folder:</p>
+                    <pre><code id="cmd-linux">sha256sum DeckClone-0.16.0-linux-x86_64.AppImage</code></pre>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <p class="files-more">
+            Download only from this page or from the <a href="https://github.com/hugokaique/deckclone-releases/releases">releases repository on GitHub</a>, where all versions and files are kept. Copies
+            of the installer on other sites may have been tampered with.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================ novidades -->
+      <section class="sec" id="novidades" aria-labelledby="novidades-titulo">
+        <div class="wrap">
+          <h2 class="sec-title" id="novidades-titulo">What's new</h2>
+          <!-- Os textos abaixo valem como estão; o app.js junta a lista com as versões publicadas no GitHub, então uma versão
+               nova aparece sozinha (com as notas que estiverem na release). -->
+          <ol class="log" id="log">
+            <li data-version="0.16.0">
+              <p class="log-v">0.16.0</p>
+              <time datetime="2026-12-17">December 17, 2026</time>
+              <p class="log-text">In Biblioteca ("library"), "Copiar playlists como pastas" ("copy playlists as folders") takes the USB drive's playlists to your PC or a hard drive, each in its own folder with the tracks inside, with an option to number them in playlist order. And the window no longer freezes while preparing "Acrescentar playlists" ("add playlists").</p>
+            </li>
+            <li data-version="0.15.1">
+              <p class="log-v">0.15.1</p>
+              <time datetime="2026-12-17">December 17, 2026</time>
+              <p class="log-text">Fixes: cancelling a copy no longer makes "Verificar cópia" ("verify copy") flag files that are fine, the Rekordbox library is never rewritten directly on the USB drive, the library swap waits for the antivirus, Esc asks before cancelling, and eject refuses a drive that's in use.</p>
+            </li>
+            <li data-version="0.15.0">
+              <p class="log-v">0.15.0</p>
+              <time datetime="2026-12-15">December 15, 2026</time>
+              <p class="log-text">Linux version: a 64-bit AppImage, with copy, verification, comparisons and eject. On Linux there's still no full USB drive image and no renaming of the destination disk.</p>
+            </li>
+            <li data-version="0.14.0">
+              <p class="log-v">0.14.0</p>
+              <time datetime="2026-12-10">December 10, 2026</time>
+              <p class="log-text">Compare two drives: shows what's missing on the SSD and on the USB drive and copies what you tick, in both directions. Cancelling in the middle of the library swap is no longer a risk, and tracks with very long names are now copied.</p>
+            </li>
+            <li data-version="0.13.0">
+              <p class="log-v">0.13.0</p>
+              <time datetime="2026-12-06">December 6, 2026</time>
+              <p class="log-text">Delete the empty folders left on the USB drive after removing tracks.</p>
+            </li>
+          </ol>
+          <p class="log-more"><a href="https://github.com/hugokaique/deckclone-releases/releases">All versions</a> <a href="https://github.com/hugokaique/deckclone-releases/releases.atom">Get new versions by feed</a></p>
+        </div>
+      </section>
+
+      <!-- ============================================================ dúvidas -->
+      <section class="sec" id="duvidas" aria-labelledby="duvidas-titulo">
+        <div class="wrap faq-wrap">
+          <h2 class="sec-title" id="duvidas-titulo">Questions</h2>
+          <div class="faq">
+            <details>
+              <summary>Is the app in English?</summary>
+              <div class="faq-body">
+                <p>Not yet: its screens are in Brazilian Portuguese. On this page, the names of screens and buttons are written as they appear in the app, with their meaning in English.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Does Deck Clone replace Rekordbox?</summary>
+              <div class="faq-body">
+                <p>No. You keep building your collection and exporting the USB drive from Rekordbox. Deck Clone comes after: it copies, verifies, compares and adds playlists on USB drives that were already exported.</p>
+              </div>
+            </details>
+            <details>
+              <summary>I don't know much about computers. Can I use it?</summary>
+              <div class="faq-body">
+                <p>
+                  Yes. In Copiar pendrive ("copy USB drive") you choose where to copy from and to, and click Copiar e conferir ("copy and verify"). Before starting, the app shows how much it will write, whether it fits on
+                  the destination and how long it takes, and warns you in red about anything that needs attention, like a destination that already has another Rekordbox library.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Does it work with my CDJ?</summary>
+              <div class="faq-body">
+                <p>
+                  The copy is faithful, file by file, so the cloned USB drive behaves like the original on any player that reads Rekordbox exports. When you add playlists, the app writes to both
+                  libraries on the USB drive: the one that the CDJ-2000NXS2 and CDJ-3000 read, and OneLibrary, used by the CDJ-3000X, XDJ-AZ, OPUS-QUAD and OMNIS-DUO.
+                </p>
+                <p>The app is new. After adding playlists or tracks, open the USB drive in Rekordbox and check it before taking it to the gig.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Does it work with Serato, Traktor or Engine DJ?</summary>
+              <div class="faq-body">
+                <p>
+                  Copying and verifying work with any USB drive: every file is copied and read back, whatever the software. The playlist features (Biblioteca ("library"), Acrescentar playlists ("add playlists"),
+                  Juntar repetidas ("merge duplicates") and copying by playlists) read the Rekordbox export and only work with it.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>How long does it take?</summary>
+              <div class="faq-body">
+                <p>
+                  It depends on the speed of the USB drives. Before starting, the app measures both and shows an estimate for the copy and the check, which reads back everything that was written. Updating a spare is much
+                  faster than the first copy, because only what changed goes over.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Can I keep a backup on a hard drive or on my computer?</summary>
+              <div class="faq-body">
+                <p>
+                  Yes. In Clonar / Backup ("clone / backup"), choose the hard drive (or a folder on your computer) as the destination and tick Backup numa pasta datada ("backup in a dated folder"): the whole USB drive goes into a folder with the date, without touching the rest of the
+                  disk. To go back, use that folder as the source and a USB drive as the destination.
+                </p>
+                <p>If you want the playlists as regular folders, to listen in any player, use Copiar playlists como pastas ("copy playlists as folders"), in Biblioteca.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Can it erase or damage my USB drive?</summary>
+              <div class="faq-body">
+                <p>
+                  It doesn't write to the source, doesn't format and doesn't erase files on the destination. When the copy carries the whole Rekordbox library, the one on the destination is replaced by the one from the source, and the old one is saved
+                  first in Documents, with instructions to go back.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Do my tracks go to the internet?</summary>
+              <div class="faq-body">
+                <p>No. Everything runs on your computer. The only connection the app makes is asking GitHub whether a new version is out. There's no sign-up and no telemetry.</p>
+                <p>This site doesn't use cookies or trackers either. It only asks GitHub for the latest version. The details are on the <a href="privacy/">privacy page</a>.</p>
+              </div>
+            </details>
+            <details>
+              <summary>How do I know the installer wasn't tampered with?</summary>
+              <div class="faq-body">
+                <p>
+                  The installers come straight from the releases repository on GitHub, and each one has a SHA-256 code in the Download section. Check the code of the downloaded file with the command shown there: if it matches,
+                  the file is the same one that was published. Download only from this site or from GitHub.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>How much does it cost?</summary>
+              <div class="faq-body">
+                <p>It's free.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Is there a version for Linux or for phones?</summary>
+              <div class="faq-body">
+                <p data-linux-soon hidden>Not for Linux yet, but it's planned: when it's out, it will show up in the Download section. Not for phones, because the app needs the computer the USB drive is plugged into.</p>
+                <p data-linux-ready>There is for Linux: a 64-bit AppImage, in the Download section. Two things are still missing there, the full USB drive image and renaming the destination disk. Not for phones, because the app needs the computer the USB drive is plugged into.</p>
+              </div>
+            </details>
+            <details>
+              <summary>The app showed an error. What do I do?</summary>
+              <div class="faq-body">
+                <p>Run the same copy again: it reuses what was already written and picks up where it stopped. In Relatórios ("reports"), the "Abrir pasta de logs" ("open logs folder") button shows the record of what happened.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-inner">
+        <a class="brand" href="#topo">
+          <img src="../img/logo-128.png" alt="" width="26" height="26" />
+          <span>Deck Clone</span>
+        </a>
+        <nav class="foot-nav" aria-label="Footer links">
+          <a href="#baixar">Download</a>
+          <a href="https://github.com/hugokaique/deckclone-releases/releases">All versions</a>
+          <a href="https://github.com/hugokaique/deckclone-releases/releases.atom">Versions feed</a>
+          <a href="privacy/">Privacy</a>
+          <a href="../" hreflang="pt-BR" lang="pt-BR">Português</a>
+        </nav>
+        <p class="foot-note">Free. Made by Hugo, 2026. Rekordbox, CDJ and XDJ are trademarks of AlphaTheta Corporation; this project is not affiliated with AlphaTheta or Pioneer DJ.</p>
+      </div>
+    </footer>
+
+    <script src="../app.js" defer></script>
+  </body>
+</html>

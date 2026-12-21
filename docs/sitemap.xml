@@ -1,4 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://deckclone.com.br/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://deckclone.com.br/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deckclone.com.br/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://deckclone.com.br/en/" />
+  </url>
+  <url>
+    <loc>https://deckclone.com.br/en/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deckclone.com.br/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://deckclone.com.br/en/" />
+  </url>
+  <url>
+    <loc>https://deckclone.com.br/privacidade/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deckclone.com.br/privacidade/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://deckclone.com.br/en/privacy/" />
+  </url>
+  <url>
+    <loc>https://deckclone.com.br/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deckclone.com.br/privacidade/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://deckclone.com.br/en/privacy/" />
+  </url>
 </urlset>

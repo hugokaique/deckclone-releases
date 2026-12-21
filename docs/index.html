@@ -27,6 +27,9 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://deckclone.com.br/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://deckclone.com.br/" />
+    <link rel="alternate" hreflang="en" href="https://deckclone.com.br/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://deckclone.com.br/" />
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png" />
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
     <link rel="alternate" type="application/atom+xml" title="Novas versões do Deck Clone" href="https://github.com/hugokaique/deckclone-releases/releases.atom" />
@@ -66,10 +69,12 @@
       </a>
       <nav class="top-nav" aria-label="Seções da página">
         <a href="#telas">Telas</a>
+        <a href="#situacoes">Quando usar</a>
         <a href="#recursos">Recursos</a>
         <a href="#conferencia">Como confere</a>
         <a href="#duvidas">Dúvidas</a>
       </nav>
+      <a class="lang" href="en/" hreflang="en" lang="en" title="English version">EN</a>
       <a class="btn btn-quiet btn-small" href="#baixar">Baixar</a>
     </header>
 
@@ -87,7 +92,7 @@
 
             <div class="cta">
               <div class="os-buttons" id="os-buttons">
-                <a class="btn os-btn is-primary" data-os="win" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.14.0/DeckClone-Setup-0.14.0.exe">
+                <a class="btn os-btn is-primary" data-os="win" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.16.0/DeckClone-Setup-0.16.0.exe">
                   <svg class="ic" aria-hidden="true"><use href="#i-win" /></svg>
                   <span><span class="os-verb">Baixar para </span>Windows</span>
                 </a>
@@ -98,11 +103,11 @@
                 <a class="btn os-btn" data-os="linux" href="#baixar">
                   <svg class="ic" aria-hidden="true"><use href="#i-linux" /></svg>
                   <span><span class="os-verb">Baixar para </span>Linux</span>
-                  <span class="soon" data-linux-soon>em breve</span>
+                  <span class="soon" data-linux-soon hidden>em breve</span>
                 </a>
               </div>
               <button class="btn btn-primary share" id="dl-share" type="button" hidden>Mandar o link para o computador</button>
-              <p class="cta-meta" id="dl-meta">Versão 0.14.0, de 10 de dezembro de 2026. 108 MB, grátis.</p>
+              <p class="cta-meta" id="dl-meta">Versão 0.16.0, de 17 de dezembro de 2026. 108 MB, grátis.</p>
             </div>
           </div>
 
@@ -220,6 +225,52 @@
         </div>
       </section>
 
+      <!-- ============================================================ quando usar -->
+      <!-- Situações de DJ, cada uma com o caminho no app. Só o que o app já faz hoje. -->
+      <section class="sec" id="situacoes" aria-labelledby="situacoes-titulo">
+        <div class="wrap">
+          <h2 class="sec-title" id="situacoes-titulo">Quando ele ajuda</h2>
+
+          <ol class="cases">
+            <li class="case">
+              <h3>Antes da gig</h3>
+              <div class="case-body">
+                <p>Deixe o pendrive reserva igual ao principal. Na primeira vez vai tudo; nas próximas, o que já está igual é pulado e só o que mudou é gravado e conferido. Com um hub, até cinco pendrives saem na mesma passada.</p>
+                <p class="where"><span>No app:</span> Clonar / Backup, com <strong>Copiar também para</strong></p>
+              </div>
+            </li>
+            <li class="case">
+              <h3>Perdeu ou quebrou o pendrive</h3>
+              <div class="case-body">
+                <p>Com um backup guardado no HD ou no computador, você monta outro pendrive igual ao que se foi, com playlists, cues e análises, pronto para o CDJ. Não precisa do Rekordbox nem do computador onde está a sua coleção.</p>
+                <p class="where"><span>No app:</span> Clonar / Backup, com <strong>Backup numa pasta datada</strong> e, depois, <strong>Usar uma pasta (restaurar backup)</strong></p>
+              </div>
+            </li>
+            <li class="case">
+              <h3>Só as playlists da noite</h3>
+              <div class="case-body">
+                <p>Num pendrive menor, leve só o que vai tocar. Marque as playlists e vão as músicas delas, as análises e a biblioteca do Rekordbox. No CDJ as outras playlists continuam na lista, e as músicas que ficaram de fora aparecem como sem arquivo.</p>
+                <p class="where"><span>No app:</span> Clonar / Backup, escolhendo <strong>Por playlists</strong></p>
+              </div>
+            </li>
+            <li class="case">
+              <h3>O pendrive começou a falhar</h3>
+              <div class="case-body">
+                <p>A checagem para a gig lê todos os arquivos e aponta os ilegíveis ou lentos, que são sinal de desgaste. Se o pendrive já está com erro, a imagem copia o disco setor por setor, insiste nos trechos ruins e diz quais músicas foram atingidas.</p>
+                <p class="where"><span>No app:</span> <strong>Checar para a gig</strong> e <strong>Imagem do pendrive</strong> (a imagem é só no Windows e no Mac)</p>
+              </div>
+            </li>
+            <li class="case">
+              <h3>As playlists em pastas, para ouvir</h3>
+              <div class="case-body">
+                <p>Cada playlist vira uma pasta comum no PC ou num HD, com as músicas dentro, para tocar em qualquer player ou levar para outro lugar. Dá para numerar as músicas na ordem da playlist.</p>
+                <p class="where"><span>No app:</span> Biblioteca, em <strong>Copiar playlists como pastas</strong></p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
       <!-- ============================================================ recursos -->
       <section class="sec" id="recursos" aria-labelledby="recursos-titulo">
         <div class="wrap">
@@ -267,11 +318,45 @@
         </div>
       </section>
 
+      <!-- ============================================================ outros jeitos de copiar -->
+      <section class="sec sec-band" id="comparar" aria-labelledby="comparar-titulo">
+        <div class="wrap">
+          <h2 class="sec-title" id="comparar-titulo">E se eu copiar de outro jeito?</h2>
+          <p class="sec-lead">Dá para fazer um reserva sem o Deck Clone. A diferença aparece quando alguma coisa dá errado no meio do caminho.</p>
+
+          <div class="versus">
+            <section class="versus-col" aria-labelledby="vs-arrastar">
+              <h3 id="vs-arrastar">Arrastar pelo Explorer ou pelo Finder</h3>
+              <ul>
+                <li>Ninguém relê a cópia: um arquivo que chegou estragado só aparece na hora de tocar.</li>
+                <li>Se parar no meio, a biblioteca do Rekordbox pode ficar pela metade no pendrive.</li>
+                <li>No Mac, o Finder ainda espalha arquivos "._" pelo pendrive.</li>
+              </ul>
+            </section>
+            <section class="versus-col" aria-labelledby="vs-exportar">
+              <h3 id="vs-exportar">Exportar de novo pelo Rekordbox</h3>
+              <ul>
+                <li>Precisa do computador onde está a sua coleção, e do tempo de exportar tudo outra vez.</li>
+                <li>O pendrive novo sai como a coleção está hoje, e não como o pendrive estava.</li>
+              </ul>
+            </section>
+            <section class="versus-col is-ours" aria-labelledby="vs-deckclone">
+              <h3 id="vs-deckclone">Com o Deck Clone</h3>
+              <ul>
+                <li>Copia o pendrive como ele está, sem precisar do Rekordbox nem da coleção.</li>
+                <li>Relê cada arquivo da cópia e grava de novo o que vier diferente.</li>
+                <li>Põe a biblioteca por último: se a cópia parar, a do destino fica como estava.</li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </section>
+
       <!-- ============================================================ como confere -->
       <section class="sec" id="conferencia" aria-labelledby="conferencia-titulo">
         <div class="wrap">
           <h2 class="sec-title" id="conferencia-titulo">Por que a cópia não sai pela metade</h2>
-          <p class="sec-lead">Copiar pelo Explorer ou pelo Finder não avisa quando um arquivo chega estragado. No Deck Clone, a cópia só termina depois de relida, nestas cinco etapas.</p>
+          <p class="sec-lead">No Deck Clone, a cópia só termina depois de relida, nestas cinco etapas.</p>
 
           <ol class="steps">
             <li class="step">
@@ -341,7 +426,7 @@
       <section class="sec sec-band" id="baixar" aria-labelledby="baixar-titulo">
         <div class="wrap">
           <h2 class="sec-title" id="baixar-titulo">Baixar</h2>
-          <p class="sec-meta" id="dl-version">Versão 0.14.0, publicada em 10 de dezembro de 2026. Grátis e sem cadastro. Depois de instalado, o app se atualiza sozinho.</p>
+          <p class="sec-meta" id="dl-version" data-version="0.16.0" data-date="2026-12-17T19:42:36Z">Versão 0.16.0, publicada em 17 de dezembro de 2026. Grátis e sem cadastro. Depois de instalado, o app se atualiza sozinho.</p>
           <p class="sec-meta" id="dl-count" hidden></p>
 
           <div class="platforms" role="tablist" aria-label="Sistema do computador">
@@ -363,18 +448,18 @@
               <div class="panel-main">
                 <h3 class="panel-title">Windows 10 ou 11, 64 bits</h3>
                 <div class="panel-actions">
-                  <a class="btn btn-primary btn-big" data-dl="win" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.14.0/DeckClone-Setup-0.14.0.exe">
+                  <a class="btn btn-primary btn-big" data-dl="win" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.16.0/DeckClone-Setup-0.16.0.exe">
                     <svg class="ic" aria-hidden="true"><use href="#i-down" /></svg>Baixar o instalador
                   </a>
                 </div>
                 <dl class="facts">
                   <div>
                     <dt>Arquivo</dt>
-                    <dd><span data-file="win">DeckClone-Setup-0.14.0.exe</span>, <span data-size="win">108 MB</span></dd>
+                    <dd><span data-file="win">DeckClone-Setup-0.16.0.exe</span>, <span data-size="win">108 MB</span></dd>
                   </div>
                   <div class="sha">
                     <dt>SHA-256</dt>
-                    <dd><code data-sha="win">c75ab2cc40f28688b6b366d055171319b9f83d00bba431f68dde8ac69a621add</code> <button type="button" class="copy" data-copy="win">Copiar</button></dd>
+                    <dd><code data-sha="win">00599098d478bd2492b7e4cff30ff1615bcd06b1a946f0f3892961cfa9c15e2b</code> <button type="button" class="copy" data-copy="win">Copiar</button></dd>
                   </div>
                 </dl>
               </div>
@@ -390,7 +475,7 @@
                   <summary>Conferir o SHA-256 do arquivo baixado</summary>
                   <div class="verify-body">
                     <p>No PowerShell, dentro da pasta Downloads:</p>
-                    <pre><code id="cmd-win">Get-FileHash .\DeckClone-Setup-0.14.0.exe -Algorithm SHA256</code></pre>
+                    <pre><code id="cmd-win">Get-FileHash .\DeckClone-Setup-0.16.0.exe -Algorithm SHA256</code></pre>
                     <p>O resultado tem que ser igual ao código ao lado do botão de baixar. Se for diferente, não abra o arquivo: baixe de novo por esta página.</p>
                   </div>
                 </details>
@@ -402,10 +487,10 @@
               <div class="panel-main">
                 <h3 class="panel-title">macOS, com Apple Silicon ou Intel</h3>
                 <div class="panel-actions">
-                  <a class="btn btn-primary btn-big" data-dl="mac-arm64" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.14.0/DeckClone-0.14.0-mac-arm64.dmg">
+                  <a class="btn btn-primary btn-big" data-dl="mac-arm64" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.16.0/DeckClone-0.16.0-mac-arm64.dmg">
                     <svg class="ic" aria-hidden="true"><use href="#i-down" /></svg>Apple Silicon
                   </a>
-                  <a class="btn btn-quiet btn-big" data-dl="mac-x64" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.14.0/DeckClone-0.14.0-mac-x64.dmg">
+                  <a class="btn btn-quiet btn-big" data-dl="mac-x64" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.16.0/DeckClone-0.16.0-mac-x64.dmg">
                     <svg class="ic" aria-hidden="true"><use href="#i-down" /></svg>Intel
                   </a>
                 </div>
@@ -413,19 +498,19 @@
                 <dl class="facts">
                   <div>
                     <dt>Apple Silicon</dt>
-                    <dd><span data-file="mac-arm64">DeckClone-0.14.0-mac-arm64.dmg</span>, <span data-size="mac-arm64">124 MB</span></dd>
+                    <dd><span data-file="mac-arm64">DeckClone-0.16.0-mac-arm64.dmg</span>, <span data-size="mac-arm64">124 MB</span></dd>
                   </div>
                   <div class="sha">
                     <dt>SHA-256</dt>
-                    <dd><code data-sha="mac-arm64">38753a60b9eea88a0ad2e0de0b68288e2f0f533eab3f83fad58d342e8c26a255</code> <button type="button" class="copy" data-copy="mac-arm64">Copiar</button></dd>
+                    <dd><code data-sha="mac-arm64">e6849fadb61e4dcec631074035b70be180d7caa97809e954484d292aff2688d8</code> <button type="button" class="copy" data-copy="mac-arm64">Copiar</button></dd>
                   </div>
                   <div>
                     <dt>Intel</dt>
-                    <dd><span data-file="mac-x64">DeckClone-0.14.0-mac-x64.dmg</span>, <span data-size="mac-x64">131 MB</span></dd>
+                    <dd><span data-file="mac-x64">DeckClone-0.16.0-mac-x64.dmg</span>, <span data-size="mac-x64">131 MB</span></dd>
                   </div>
                   <div class="sha">
                     <dt>SHA-256</dt>
-                    <dd><code data-sha="mac-x64">2cdd9cc4b2e9c85c7b8dbf9cd0c55557852460c4f2ead276919f656b2e7f56fe</code> <button type="button" class="copy" data-copy="mac-x64">Copiar</button></dd>
+                    <dd><code data-sha="mac-x64">ceb2252eb9c3d23370aaa751d9e4bf5d9e3e7a94145e7b2fd8054ff4657a5310</code> <button type="button" class="copy" data-copy="mac-x64">Copiar</button></dd>
                   </div>
                 </dl>
               </div>
@@ -441,7 +526,7 @@
                   <summary>Conferir o SHA-256 do arquivo baixado</summary>
                   <div class="verify-body">
                     <p>No Terminal, dentro da pasta Downloads:</p>
-                    <pre><code id="cmd-mac">shasum -a 256 DeckClone-0.14.0-mac-arm64.dmg</code></pre>
+                    <pre><code id="cmd-mac">shasum -a 256 DeckClone-0.16.0-mac-arm64.dmg</code></pre>
                     <p>O resultado tem que ser igual ao código do arquivo que você baixou. Se for diferente, não abra o arquivo: baixe de novo por esta página.</p>
                   </div>
                 </details>
@@ -450,30 +535,30 @@
 
             <!-- Linux: se a release trouxer um .AppImage, o app.js troca os blocos data-linux-soon pelos data-linux-ready (aqui e nas Dúvidas). -->
             <div class="panel" id="painel-linux" role="tabpanel" aria-labelledby="tab-linux">
-              <div class="panel-main" data-linux-soon>
+              <div class="panel-main" data-linux-soon hidden>
                 <h3 class="panel-title">Ainda não tem versão para Linux</h3>
                 <p class="panel-note">Está nos planos. Quando sair, o botão de baixar aparece aqui e o <a href="https://github.com/hugokaique/deckclone-releases/releases.atom">feed de versões</a> avisa. Por enquanto, o Deck Clone roda no Windows e no Mac.</p>
               </div>
-              <div class="panel-main" data-linux-ready hidden>
+              <div class="panel-main" data-linux-ready>
                 <h3 class="panel-title">Linux, 64 bits (AppImage)</h3>
                 <p class="panel-note">Para Linux com área de trabalho: Ubuntu, Mint, Debian, Fedora e outros. Ainda sem a imagem do pendrive inteiro e sem renomear o disco de destino.</p>
                 <div class="panel-actions">
-                  <a class="btn btn-primary btn-big" data-dl="linux" href="#baixar">
+                  <a class="btn btn-primary btn-big" data-dl="linux" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.16.0/DeckClone-0.16.0-linux-x86_64.AppImage">
                     <svg class="ic" aria-hidden="true"><use href="#i-down" /></svg>Baixar o AppImage
                   </a>
                 </div>
                 <dl class="facts">
                   <div>
                     <dt>Arquivo</dt>
-                    <dd><span data-file="linux"></span>, <span data-size="linux"></span></dd>
+                    <dd><span data-file="linux">DeckClone-0.16.0-linux-x86_64.AppImage</span>, <span data-size="linux">115 MB</span></dd>
                   </div>
                   <div class="sha">
                     <dt>SHA-256</dt>
-                    <dd><code data-sha="linux"></code> <button type="button" class="copy" data-copy="linux">Copiar</button></dd>
+                    <dd><code data-sha="linux">d038b3e8a769bf3099f0e510ebb91e97813d5cc7f2e5b298c4cafc5be70e788c</code> <button type="button" class="copy" data-copy="linux">Copiar</button></dd>
                   </div>
                 </dl>
               </div>
-              <div class="panel-help" data-linux-ready hidden>
+              <div class="panel-help" data-linux-ready>
                 <h4>Para abrir</h4>
                 <ol>
                   <li>Clique com o botão direito no arquivo e abra <strong>Propriedades</strong>.</li>
@@ -484,7 +569,7 @@
                   <summary>Conferir o SHA-256 do arquivo baixado</summary>
                   <div class="verify-body">
                     <p>No terminal, dentro da pasta Downloads:</p>
-                    <pre><code id="cmd-linux">sha256sum DeckClone.AppImage</code></pre>
+                    <pre><code id="cmd-linux">sha256sum DeckClone-0.16.0-linux-x86_64.AppImage</code></pre>
                   </div>
                 </details>
               </div>
@@ -505,10 +590,19 @@
           <!-- Os textos abaixo valem como estão; o app.js junta a lista com as versões publicadas no GitHub, então uma versão
                nova aparece sozinha (com as notas que estiverem na release). -->
           <ol class="log" id="log">
-            <!-- texto pronto para a 0.15.0: fica escondido até a API do GitHub listar a versão (a data vem de lá) -->
-            <li data-version="0.15.0" hidden>
+            <li data-version="0.16.0">
+              <p class="log-v">0.16.0</p>
+              <time datetime="2026-12-17">17 de dezembro de 2026</time>
+              <p class="log-text">Em Biblioteca, "Copiar playlists como pastas" leva as playlists do pendrive para o PC ou um HD, cada uma numa pasta com as músicas dentro, com opção de numerar na ordem da playlist. E a janela não trava mais ao preparar o "Acrescentar playlists".</p>
+            </li>
+            <li data-version="0.15.1">
+              <p class="log-v">0.15.1</p>
+              <time datetime="2026-12-17">17 de dezembro de 2026</time>
+              <p class="log-text">Correções: cancelar uma cópia não faz mais o "Verificar cópia" acusar arquivos certos, a biblioteca do Rekordbox nunca é regravada direto no pendrive, a troca dela espera o antivírus, o Esc pergunta antes de cancelar e ejetar recusa disco em uso.</p>
+            </li>
+            <li data-version="0.15.0">
               <p class="log-v">0.15.0</p>
-              <time></time>
+              <time datetime="2026-12-15">15 de dezembro de 2026</time>
               <p class="log-text">Versão para Linux: um AppImage de 64 bits, com a cópia, a conferência, as comparações e o ejetar. No Linux ainda não tem a imagem do pendrive inteiro nem o renomear o disco de destino.</p>
             </li>
             <li data-version="0.14.0">
@@ -520,16 +614,6 @@
               <p class="log-v">0.13.0</p>
               <time datetime="2026-12-06">6 de dezembro de 2026</time>
               <p class="log-text">Apagar pastas vazias que sobram no pendrive depois de tirar músicas.</p>
-            </li>
-            <li data-version="0.12.0">
-              <p class="log-v">0.12.0</p>
-              <time datetime="2026-12-05">5 de dezembro de 2026</time>
-              <p class="log-text">Rekordbox 7.3: juntar as playlists que ele duplica ("Black" e "Black (1)") e manter as bibliotecas do pendrive em acordo ao acrescentar playlists.</p>
-            </li>
-            <li data-version="0.11.0">
-              <p class="log-v">0.11.0</p>
-              <time datetime="2026-11-07">7 de novembro de 2026</time>
-              <p class="log-text">A biblioteca do Rekordbox passou a entrar por último e de uma vez. Cópia em até cinco discos na mesma passada. Conferência depois de ejetar e reconectar.</p>
             </li>
           </ol>
           <p class="log-more"><a href="https://github.com/hugokaique/deckclone-releases/releases">Todas as versões</a> <a href="https://github.com/hugokaique/deckclone-releases/releases.atom">Receber as novas por feed</a></p>
@@ -548,6 +632,15 @@
               </div>
             </details>
             <details>
+              <summary>Não entendo muito de computador. Consigo usar?</summary>
+              <div class="faq-body">
+                <p>
+                  Consegue. Em Copiar pendrive você escolhe de onde e para onde e clica em Copiar e conferir. Antes de começar, o app mostra quanto vai gravar, se cabe no destino e quanto tempo leva, e avisa
+                  em vermelho o que precisa de atenção, como um destino que já tem outra biblioteca do Rekordbox.
+                </p>
+              </div>
+            </details>
+            <details>
               <summary>Funciona com o meu CDJ?</summary>
               <div class="faq-body">
                 <p>
@@ -555,6 +648,34 @@
                   bibliotecas do pendrive: a que os CDJ-2000NXS2 e CDJ-3000 leem e a OneLibrary, usada pelo CDJ-3000X, XDJ-AZ, OPUS-QUAD e OMNIS-DUO.
                 </p>
                 <p>O app é novo. Depois de acrescentar playlists ou músicas, abra o pendrive no Rekordbox e confira antes de levar para a festa.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Funciona com Serato, Traktor ou Engine DJ?</summary>
+              <div class="faq-body">
+                <p>
+                  A cópia e a conferência funcionam com qualquer pendrive: todos os arquivos são copiados e relidos, seja qual for o programa. As funções de playlists (Biblioteca, Acrescentar playlists,
+                  Juntar repetidas e a cópia por playlists) leem a exportação do Rekordbox e só servem para ela.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Quanto tempo leva?</summary>
+              <div class="faq-body">
+                <p>
+                  Depende da velocidade dos pendrives. Antes de começar, o app mede os dois e mostra a estimativa da cópia e da conferência, que relê tudo o que foi gravado. Atualizar um reserva é bem mais
+                  rápido que a primeira cópia, porque só vai o que mudou.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Dá para guardar um backup no HD ou no computador?</summary>
+              <div class="faq-body">
+                <p>
+                  Dá. Em Clonar / Backup, escolha o HD (ou uma pasta do computador) como destino e marque Backup numa pasta datada: o pendrive inteiro vai para uma pasta com a data, sem mexer no resto do
+                  disco. Para voltar, use essa pasta como origem e um pendrive como destino.
+                </p>
+                <p>Se quiser as playlists como pastas comuns, para ouvir em qualquer player, use Copiar playlists como pastas, na Biblioteca.</p>
               </div>
             </details>
             <details>
@@ -570,7 +691,7 @@
               <summary>Minhas músicas vão para a internet?</summary>
               <div class="faq-body">
                 <p>Não. Tudo roda no seu computador. A única conexão que o app faz é perguntar ao GitHub se saiu uma versão nova. Não há cadastro nem telemetria.</p>
-                <p>Este site também não usa cookies nem rastreadores. Ele só pergunta ao GitHub qual é a versão mais recente.</p>
+                <p>Este site também não usa cookies nem rastreadores. Ele só pergunta ao GitHub qual é a versão mais recente. Os detalhes estão na <a href="privacidade/">página de privacidade</a>.</p>
               </div>
             </details>
             <details>
@@ -591,8 +712,8 @@
             <details>
               <summary>Tem para Linux ou para o celular?</summary>
               <div class="faq-body">
-                <p data-linux-soon>Para Linux ainda não, mas está nos planos: quando sair, aparece na seção Baixar. No celular não dá, porque o app precisa do computador onde o pendrive está conectado.</p>
-                <p data-linux-ready hidden>Para Linux tem: um AppImage de 64 bits, na seção Baixar. Lá ainda faltam duas coisas, a imagem do pendrive inteiro e o renomear o disco de destino. No celular não dá, porque o app precisa do computador onde o pendrive está conectado.</p>
+                <p data-linux-soon hidden>Para Linux ainda não, mas está nos planos: quando sair, aparece na seção Baixar. No celular não dá, porque o app precisa do computador onde o pendrive está conectado.</p>
+                <p data-linux-ready>Para Linux tem: um AppImage de 64 bits, na seção Baixar. Lá ainda faltam duas coisas, a imagem do pendrive inteiro e o renomear o disco de destino. No celular não dá, porque o app precisa do computador onde o pendrive está conectado.</p>
               </div>
             </details>
             <details>
@@ -616,6 +737,8 @@
           <a href="#baixar">Baixar</a>
           <a href="https://github.com/hugokaique/deckclone-releases/releases">Todas as versões</a>
           <a href="https://github.com/hugokaique/deckclone-releases/releases.atom">Feed de versões</a>
+          <a href="privacidade/">Privacidade</a>
+          <a href="en/" hreflang="en" lang="en">English</a>
         </nav>
         <p class="foot-note">Gratuito. Feito por Hugo, 2026. Rekordbox, CDJ e XDJ são marcas da AlphaTheta Corporation; este projeto não tem relação com a AlphaTheta nem com a Pioneer DJ.</p>
       </div>

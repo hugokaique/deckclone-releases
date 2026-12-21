@@ -16,7 +16,56 @@ const ogMode = new URLSearchParams(location.search).has('og')
 if (ogMode) root.classList.add('og')
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 const calm = () => ogMode || reducedMotion.matches
-const fmtInt = new Intl.NumberFormat('pt-BR')
+
+// A página em inglês (/en/) usa este mesmo script: o que ele escreve na página sai da tabela do idioma dela.
+const EN = root.lang.toLowerCase().startsWith('en')
+const LOCALE = EN ? 'en-US' : 'pt-BR'
+const T = EN
+  ? {
+      final: (n) => `Done: ${n} of ${n} files identical to the original. The Rekordbox library went in last, all at once.`,
+      writing: 'Writing the tracks and their analysis',
+      checking: 'Reading the copy back and comparing it with the original',
+      library: 'Last, the Rekordbox library, all at once',
+      idle: 'Copying ELETRONICAS to RESERVA',
+      count: (a, b) => `${a} of ${b}`,
+      shareText: 'Download Deck Clone on your computer',
+      linkCopied: 'Link copied',
+      dlVersion: (v, d) => `Version ${v}, released on ${d}. Free, no sign-up. Once installed, the app updates itself.`,
+      version: (v, d) => `Version ${v}, ${d}.`,
+      mobile: (ver) => `Deck Clone runs on a computer: Windows, Mac or Linux. ${ver}`,
+      win: (ver, size) => `${ver} ${size}, free. Windows 10 or 11.`,
+      mac: (ver, size, arch) => `${ver} ${size}, free. For Macs with ${arch}.`,
+      linux: (ver, size) => `${ver} ${size}, free. AppImage for 64-bit Linux.`,
+      noLinux: (ver) => `Deck Clone has no Linux version yet. ${ver} For Windows and Mac.`,
+      onGitHub: 'View on GitHub',
+      notesOnGitHub: 'Release notes on GitHub (in Portuguese)',
+      downloads: (n, month) => `The installers have been downloaded ${n} times since the first version, in ${month}.`,
+      copy: 'Copy',
+      copied: 'Copied'
+    }
+  : {
+      final: (n) => `Pronto: ${n} de ${n} arquivos iguais ao original. A biblioteca do Rekordbox entrou por último, de uma vez.`,
+      writing: 'Gravando as músicas e as análises',
+      checking: 'Relendo a cópia e comparando com o original',
+      library: 'Por último, a biblioteca do Rekordbox, de uma vez',
+      idle: 'Copiando ELETRONICAS para RESERVA',
+      count: (a, b) => `${a} de ${b}`,
+      shareText: 'Baixar o Deck Clone no computador',
+      linkCopied: 'Link copiado',
+      dlVersion: (v, d) => `Versão ${v}, publicada em ${d}. Grátis e sem cadastro. Depois de instalado, o app se atualiza sozinho.`,
+      version: (v, d) => `Versão ${v}, de ${d}.`,
+      mobile: (ver) => `O Deck Clone roda no computador: Windows, Mac ou Linux. ${ver}`,
+      win: (ver, size) => `${ver} ${size}, grátis. Windows 10 ou 11.`,
+      mac: (ver, size, arch) => `${ver} ${size}, grátis. Para Mac com ${arch}.`,
+      linux: (ver, size) => `${ver} ${size}, grátis. AppImage para Linux de 64 bits.`,
+      noLinux: (ver) => `O Deck Clone ainda não tem versão para Linux. ${ver} Para Windows e Mac.`,
+      onGitHub: 'Ver no GitHub',
+      notesOnGitHub: 'Ver esta versão no GitHub',
+      downloads: (n, month) => `Os instaladores já foram baixados ${n} vezes desde a primeira versão, em ${month}.`,
+      copy: 'Copiar',
+      copied: 'Copiado'
+    }
+const fmtInt = new Intl.NumberFormat(LOCALE)
 
 // ---------------------------------------------------------------- cabeçalho: ganha uma borda quando a página rola
 
@@ -52,7 +101,7 @@ const wave = (() => {
   const T_CHECK = 2300
   const T_LIB = 1000
   const T_END = T_WRITE + T_PAUSE + T_CHECK + T_LIB
-  const FINAL = `Pronto: ${fmtInt.format(TOTAL)} de ${fmtInt.format(TOTAL)} arquivos iguais ao original. A biblioteca do Rekordbox entrou por último, de uma vez.`
+  const FINAL = T.final(fmtInt.format(TOTAL))
 
   let width = 0
   let height = 0
@@ -147,18 +196,12 @@ const wave = (() => {
     if (next !== phase) {
       phase = next
       statusEl.textContent =
-        next === 'write'
-          ? 'Gravando as músicas e as análises'
-          : next === 'check'
-            ? 'Relendo a cópia e comparando com o original'
-            : next === 'lib'
-              ? 'Por último, a biblioteca do Rekordbox, de uma vez'
-              : FINAL
+        next === 'write' ? T.writing : next === 'check' ? T.checking : next === 'lib' ? T.library : FINAL
       fig.classList.toggle('is-done', next === 'done')
     }
     const frac = next === 'write' ? ease(t / T_WRITE) : next === 'check' ? ease((t - T_WRITE - T_PAUSE) / T_CHECK) : 1
     const done = next === 'lib' ? FILES + (t - T_WRITE - T_PAUSE - T_CHECK > T_LIB * 0.55 ? 2 : 1) : Math.round(frac * FILES)
-    countEl.textContent = next === 'done' ? '' : `${fmtInt.format(done)} de ${fmtInt.format(TOTAL)}`
+    countEl.textContent = next === 'done' ? '' : T.count(fmtInt.format(done), fmtInt.format(TOTAL))
   }
 
   function frame(now) {
@@ -176,8 +219,8 @@ const wave = (() => {
     cancelAnimationFrame(raf)
     phase = 'idle'
     lastT = 0
-    statusEl.textContent = 'Copiando ELETRONICAS para RESERVA'
-    countEl.textContent = `0 de ${fmtInt.format(TOTAL)}`
+    statusEl.textContent = T.idle
+    countEl.textContent = T.count(0, fmtInt.format(TOTAL))
     draw(0)
   }
 
@@ -271,21 +314,29 @@ showShot(tourTabs[0])
 
 // ---------------------------------------------------------------- baixar: sistema, plataformas e versão mais recente
 
-const fmtDate = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' })
+const fmtDate = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' })
 const fmtSize = (bytes) => `${Math.round(bytes / 1048576)} MB`
 
-/** Os arquivos como estão no HTML (a última versão conhecida) até a resposta do GitHub chegar. O Linux ainda não tem. */
+/** Os arquivos como estão no HTML (a última versão conhecida) até a resposta do GitHub chegar. */
 const assets = {}
-for (const key of ['win', 'mac-arm64', 'mac-x64']) {
+for (const key of ['win', 'mac-arm64', 'mac-x64', 'linux']) {
+  const link = $(`[data-dl="${key}"]`)
+  // o Linux só conta se o HTML já traz o endereço de um AppImage (desde a 0.15.0)
+  if (key === 'linux' && !/\.AppImage$/i.test(link?.getAttribute('href') ?? '')) {
+    assets.linux = null
+    continue
+  }
   assets[key] = {
-    href: $(`[data-dl="${key}"]`).href,
+    href: link.href,
     name: $(`[data-file="${key}"]`).textContent,
     size: $(`[data-size="${key}"]`).textContent,
     hash: $(`[data-sha="${key}"]`).textContent
   }
 }
-assets.linux = null
-const release = { version: '0.14.0', date: '10 de dezembro de 2026' }
+// a versão e a data do HTML (#dl-version), escritas no idioma da página
+const dlVersion = $('#dl-version')
+const htmlDate = new Date(dlVersion.dataset.date ?? '')
+const release = { version: dlVersion.dataset.version ?? '', date: Number.isNaN(htmlDate.getTime()) ? '' : fmtDate.format(htmlDate) }
 
 function detectSystem() {
   const ua = navigator.userAgent
@@ -369,10 +420,10 @@ for (const btn of osBtns) {
 async function shareLink() {
   const url = location.origin + location.pathname
   try {
-    if (navigator.share) await navigator.share({ title: 'Deck Clone', text: 'Baixar o Deck Clone no computador', url })
+    if (navigator.share) await navigator.share({ title: 'Deck Clone', text: T.shareText, url })
     else {
       await navigator.clipboard.writeText(url)
-      shareBtn.textContent = 'Link copiado'
+      shareBtn.textContent = T.linkCopied
     }
   } catch {
     // a pessoa fechou a folha de compartilhamento: nada a fazer
@@ -403,13 +454,13 @@ function render() {
     btn.style.order = arch === macArch ? '-1' : ''
   }
 
-  $('#dl-version').textContent = `Versão ${release.version}, publicada em ${release.date}. Grátis e sem cadastro. Depois de instalado, o app se atualiza sozinho.`
+  dlVersion.textContent = T.dlVersion(release.version, release.date)
   $('#cmd-win').textContent = `Get-FileHash .\\${assets.win.name} -Algorithm SHA256`
   $('#cmd-mac').textContent = `shasum -a 256 ${assets[macKey()].name}`
   if (hasLinux) $('#cmd-linux').textContent = `sha256sum ${assets.linux.name}`
 
   // topo: o sistema detectado ganha o botão principal; os outros ficam ao lado
-  const version = `Versão ${release.version}, de ${release.date}.`
+  const version = T.version(release.version, release.date)
   // no Linux sem versão para Linux, nenhum botão laranja: não há o que baixar para este computador
   const primary = system === 'mac' ? 'mac' : system === 'linux' ? (hasLinux ? 'linux' : null) : 'win'
   for (const btn of osBtns) {
@@ -423,15 +474,15 @@ function render() {
   if (system === 'mobile') {
     $('#os-buttons').hidden = true
     shareBtn.hidden = false
-    meta.textContent = `O Deck Clone roda no computador, no Windows e no Mac. ${version}`
+    meta.textContent = T.mobile(version)
   } else if (primary === 'win') {
-    meta.textContent = `${version} ${assets.win.size}, grátis. Windows 10 ou 11.`
+    meta.textContent = T.win(version, assets.win.size)
   } else if (primary === 'mac') {
-    meta.textContent = `${version} ${assets[macKey()].size}, grátis. Para Mac com ${macArch === 'x64' ? 'Intel' : 'Apple Silicon'}.`
+    meta.textContent = T.mac(version, assets[macKey()].size, macArch === 'x64' ? 'Intel' : 'Apple Silicon')
   } else if (hasLinux) {
-    meta.textContent = `${version} ${assets.linux.size}, grátis. AppImage para Linux de 64 bits.`
+    meta.textContent = T.linux(version, assets.linux.size)
   } else {
-    meta.textContent = `O Deck Clone ainda não tem versão para Linux. ${version} Para Windows e Mac.`
+    meta.textContent = T.noLinux(version)
   }
 }
 
@@ -548,13 +599,14 @@ function renderLog(list) {
     }
     const p = document.createElement('p')
     p.className = 'log-text'
-    const text = curated[r.version] || (typeof r.notes === 'string' ? r.notes : '')
+    // as notas das versões no GitHub são em português: a página em inglês só mostra os textos escritos no HTML dela
+    const text = curated[r.version] || (!EN && typeof r.notes === 'string' ? r.notes : '')
     p.textContent = text
     const url = safeReleasePage(r.url)
     if (url) {
       const a = document.createElement('a')
       a.href = url
-      a.textContent = text ? 'Ver no GitHub' : 'Ver esta versão no GitHub'
+      a.textContent = text ? T.onGitHub : T.notesOnGitHub
       p.append(a)
     }
     li.append(v, t, p)
@@ -565,13 +617,13 @@ function renderLog(list) {
 
 // ------- quantas vezes os instaladores foram baixados
 
-const fmtMonth = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' })
+const fmtMonth = new Intl.DateTimeFormat(LOCALE, { month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' })
 
 function renderDownloads(total, since) {
   const el = $('#dl-count')
   const first = toDate(since)
   if (!Number.isInteger(total) || total <= 0 || !first) return
-  el.textContent = `Os instaladores já foram baixados ${fmtInt.format(total)} vezes desde a primeira versão, em ${fmtMonth.format(first)}.`
+  el.textContent = T.downloads(fmtInt.format(total), fmtMonth.format(first))
   el.hidden = false
 }
 
@@ -635,8 +687,8 @@ document.addEventListener('click', (e) => {
   if (!hash) return
   navigator.clipboard.writeText(hash).then(
     () => {
-      btn.textContent = 'Copiado'
-      setTimeout(() => (btn.textContent = 'Copiar'), 2000)
+      btn.textContent = T.copied
+      setTimeout(() => (btn.textContent = T.copy), 2000)
     },
     () => {}
   )

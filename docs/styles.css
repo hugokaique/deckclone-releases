@@ -265,6 +265,28 @@ h4 {
   color: var(--ink);
 }
 
+/* o outro idioma, ao lado do Baixar: fica visível também no celular, onde a navegação some */
+.lang {
+  padding: 0.4em 0.65em;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--mute);
+  font: 650 13px/1 var(--text);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition:
+    color 0.2s,
+    box-shadow 0.2s;
+}
+.lang:hover {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px #3a4252;
+}
+/* nas páginas de texto não há navegação: o idioma e o Baixar vão para a direita */
+.brand + .lang {
+  margin-left: auto;
+}
+
 /* ---------------------------------------------------------------- topo */
 
 .hero {
@@ -626,6 +648,87 @@ html:not(.js) .wave-legend {
   color: var(--mute);
   font-size: 16px;
   line-height: 1.55;
+}
+
+/* ---------------------------------------------------------------- quando usar */
+
+/* A situação à esquerda, na letra dos títulos; à direita o que fazer e onde fica no app. */
+.case {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.34fr) minmax(0, 1fr);
+  gap: 12px clamp(24px, 4vw, 56px);
+  padding: clamp(24px, 3vw, 34px) 0;
+  border-top: 1px solid var(--line);
+}
+.case:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.case h3 {
+  font: 700 clamp(1.7rem, 2.4vw, 2.1rem) / 0.95 var(--display);
+  letter-spacing: 0.01em;
+}
+.case-body > p:first-child {
+  max-width: 40em;
+  color: var(--mute);
+  font-size: 16px;
+  line-height: 1.55;
+}
+/* o caminho no app, com os nomes como aparecem no menu e nos botões */
+.where {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.where span {
+  margin-right: 4px;
+  color: var(--mute);
+}
+.where strong {
+  font-weight: 650;
+}
+
+/* ---------------------------------------------------------------- outros jeitos de copiar */
+
+/* as três colunas dividem as mesmas linhas: os títulos e as listas começam na mesma altura, mesmo quando um título quebra */
+.versus {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(24px, 3.4vw, 48px);
+}
+.versus-col {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  align-content: start;
+  row-gap: 8px;
+  padding-top: 18px;
+  border-top: 2px solid var(--line);
+}
+.versus-col li {
+  position: relative;
+  padding: 8px 0 8px 24px;
+  color: var(--mute);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.versus-col li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 1.05em;
+  width: 11px;
+  height: 2px;
+  background: var(--line);
+}
+/* a coluna do app leva o ciano do "conferido" */
+.versus-col.is-ours {
+  border-top-color: var(--cyan);
+}
+.versus-col.is-ours li {
+  color: var(--ink);
+}
+.versus-col.is-ours li::before {
+  background: var(--cyan);
 }
 
 /* ---------------------------------------------------------------- como confere */
@@ -1139,6 +1242,69 @@ pre {
   margin-top: 32px;
 }
 
+/* ---------------------------------------------------------------- páginas de texto (privacidade) */
+
+.doc {
+  padding: clamp(48px, 8vw, 104px) 0 clamp(64px, 9vw, 112px);
+}
+.doc h1 {
+  max-width: 10em;
+  font-size: clamp(3.2rem, 8vw, 6rem);
+  line-height: 0.88;
+}
+.doc-lede {
+  max-width: 34em;
+  margin-top: 22px;
+  color: var(--mute);
+  font-size: clamp(1.08rem, 1.5vw, 1.2rem);
+  line-height: 1.55;
+}
+.doc section {
+  max-width: 46em;
+  margin-top: clamp(36px, 5vw, 56px);
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.doc h2 {
+  font-size: clamp(2rem, 3.4vw, 2.6rem);
+  line-height: 0.95;
+}
+.doc section p {
+  margin-top: 12px;
+  color: var(--mute);
+}
+.doc section strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+.doc section ul {
+  margin-top: 10px;
+}
+.doc section li {
+  position: relative;
+  padding: 6px 0 6px 24px;
+  color: var(--mute);
+  line-height: 1.55;
+}
+.doc section li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 1em;
+  width: 11px;
+  height: 2px;
+  background: var(--cyan);
+}
+.doc code {
+  color: var(--ink);
+  font: 0.86em/1.5 var(--mono);
+}
+.doc-updated {
+  margin-top: clamp(36px, 5vw, 56px);
+  color: var(--mute);
+  font-size: 14px;
+}
+
 /* ---------------------------------------------------------------- abertura: o título sobe, o resto aparece, a onda começa */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1247,8 +1413,20 @@ pre {
     border-left: 0;
     border-top: 1px solid var(--line-soft);
   }
-  .feat-group {
+  .feat-group,
+  .case {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .versus {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+  .versus-col {
+    display: block;
+    grid-row: auto;
+  }
+  .versus-col ul {
+    margin-top: 8px;
   }
   .log li {
     grid-template-columns: 7rem minmax(0, 1fr);
@@ -1268,8 +1446,12 @@ pre {
   .top-nav {
     display: none;
   }
+  .top .lang,
   .top .btn-small {
     margin-left: auto;
+  }
+  .top .lang + .btn-small {
+    margin-left: 0;
   }
   .feat-group dl {
     grid-template-columns: minmax(0, 1fr);
