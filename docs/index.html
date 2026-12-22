@@ -92,7 +92,7 @@
 
             <div class="cta">
               <div class="os-buttons" id="os-buttons">
-                <a class="btn os-btn is-primary" data-os="win" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.16.0/DeckClone-Setup-0.16.0.exe">
+                <a class="btn os-btn is-primary" data-os="win" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.17.1/DeckClone-Setup-0.17.1.exe">
                   <svg class="ic" aria-hidden="true"><use href="#i-win" /></svg>
                   <span><span class="os-verb">Baixar para </span>Windows</span>
                 </a>
@@ -107,7 +107,7 @@
                 </a>
               </div>
               <button class="btn btn-primary share" id="dl-share" type="button" hidden>Mandar o link para o computador</button>
-              <p class="cta-meta" id="dl-meta">Versão 0.16.0, de 17 de dezembro de 2026. 108 MB, grátis.</p>
+              <p class="cta-meta" id="dl-meta">Versão 0.17.1, de 22 de dezembro de 2026. 108 MB, grátis.</p>
             </div>
           </div>
 
@@ -292,6 +292,10 @@
                 <dd>Une a "Black" e a "Black (1)" que o Rekordbox 7.3 cria quando as duas bibliotecas do pendrive não batem.</dd>
               </div>
               <div>
+                <dt>Formatar em FAT32</dt>
+                <dd>Apaga um pendrive ou disco externo e deixa ele no formato que todo CDJ lê, até acima de 32 GB, que o Windows não formata. Só no Windows e no Mac.</dd>
+              </div>
+              <div>
                 <dt>Comparar com o PC</dt>
                 <dd>Descobre o que está no pendrive e não está no computador, e aponta músicas que perderam o arquivo.</dd>
               </div>
@@ -412,7 +416,7 @@
               <h3>O que ele não faz</h3>
               <ul>
                 <li>Não escreve no pendrive de origem.</li>
-                <li>Não formata nenhum disco.</li>
+                <li>Não formata nada durante a cópia. "Formatar em FAT32" é uma tela à parte, que pede confirmação e só mexe no disco externo que você escolher.</li>
                 <li>Não apaga nada no destino. A única troca é a da biblioteca do Rekordbox, e a antiga fica guardada antes no seu computador.</li>
                 <li>Não manda nada para a internet. A única conexão é para saber se saiu versão nova.</li>
               </ul>
@@ -426,7 +430,7 @@
       <section class="sec sec-band" id="baixar" aria-labelledby="baixar-titulo">
         <div class="wrap">
           <h2 class="sec-title" id="baixar-titulo">Baixar</h2>
-          <p class="sec-meta" id="dl-version" data-version="0.16.0" data-date="2026-12-17T19:42:36Z">Versão 0.16.0, publicada em 17 de dezembro de 2026. Grátis e sem cadastro. Depois de instalado, o app se atualiza sozinho.</p>
+          <p class="sec-meta" id="dl-version" data-version="0.17.1" data-date="2026-12-22T21:12:49Z">Versão 0.17.1, publicada em 22 de dezembro de 2026. Grátis e sem cadastro. Depois de instalado, o app se atualiza sozinho.</p>
           <p class="sec-meta" id="dl-count" hidden></p>
 
           <div class="platforms" role="tablist" aria-label="Sistema do computador">
@@ -448,18 +452,18 @@
               <div class="panel-main">
                 <h3 class="panel-title">Windows 10 ou 11, 64 bits</h3>
                 <div class="panel-actions">
-                  <a class="btn btn-primary btn-big" data-dl="win" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.16.0/DeckClone-Setup-0.16.0.exe">
+                  <a class="btn btn-primary btn-big" data-dl="win" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.17.1/DeckClone-Setup-0.17.1.exe">
                     <svg class="ic" aria-hidden="true"><use href="#i-down" /></svg>Baixar o instalador
                   </a>
                 </div>
                 <dl class="facts">
                   <div>
                     <dt>Arquivo</dt>
-                    <dd><span data-file="win">DeckClone-Setup-0.16.0.exe</span>, <span data-size="win">108 MB</span></dd>
+                    <dd><span data-file="win">DeckClone-Setup-0.17.1.exe</span>, <span data-size="win">108 MB</span></dd>
                   </div>
                   <div class="sha">
                     <dt>SHA-256</dt>
-                    <dd><code data-sha="win">00599098d478bd2492b7e4cff30ff1615bcd06b1a946f0f3892961cfa9c15e2b</code> <button type="button" class="copy" data-copy="win">Copiar</button></dd>
+                    <dd><code data-sha="win">e5499e0f08c2d960e74f163c18b9bb25f1bf96c7049359e9f76405c14fdedfcc</code> <button type="button" class="copy" data-copy="win">Copiar</button></dd>
                   </div>
                 </dl>
               </div>
@@ -475,7 +479,7 @@
                   <summary>Conferir o SHA-256 do arquivo baixado</summary>
                   <div class="verify-body">
                     <p>No PowerShell, dentro da pasta Downloads:</p>
-                    <pre><code id="cmd-win">Get-FileHash .\DeckClone-Setup-0.16.0.exe -Algorithm SHA256</code></pre>
+                    <pre><code id="cmd-win">Get-FileHash .\DeckClone-Setup-0.17.1.exe -Algorithm SHA256</code></pre>
                     <p>O resultado tem que ser igual ao código ao lado do botão de baixar. Se for diferente, não abra o arquivo: baixe de novo por esta página.</p>
                   </div>
                 </details>
@@ -487,10 +491,10 @@
               <div class="panel-main">
                 <h3 class="panel-title">macOS, com Apple Silicon ou Intel</h3>
                 <div class="panel-actions">
-                  <a class="btn btn-primary btn-big" data-dl="mac-arm64" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.16.0/DeckClone-0.16.0-mac-arm64.dmg">
+                  <a class="btn btn-primary btn-big" data-dl="mac-arm64" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.17.1/DeckClone-0.17.1-mac-arm64.dmg">
                     <svg class="ic" aria-hidden="true"><use href="#i-down" /></svg>Apple Silicon
                   </a>
-                  <a class="btn btn-quiet btn-big" data-dl="mac-x64" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.16.0/DeckClone-0.16.0-mac-x64.dmg">
+                  <a class="btn btn-quiet btn-big" data-dl="mac-x64" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.17.1/DeckClone-0.17.1-mac-x64.dmg">
                     <svg class="ic" aria-hidden="true"><use href="#i-down" /></svg>Intel
                   </a>
                 </div>
@@ -498,19 +502,19 @@
                 <dl class="facts">
                   <div>
                     <dt>Apple Silicon</dt>
-                    <dd><span data-file="mac-arm64">DeckClone-0.16.0-mac-arm64.dmg</span>, <span data-size="mac-arm64">124 MB</span></dd>
+                    <dd><span data-file="mac-arm64">DeckClone-0.17.1-mac-arm64.dmg</span>, <span data-size="mac-arm64">124 MB</span></dd>
                   </div>
                   <div class="sha">
                     <dt>SHA-256</dt>
-                    <dd><code data-sha="mac-arm64">e6849fadb61e4dcec631074035b70be180d7caa97809e954484d292aff2688d8</code> <button type="button" class="copy" data-copy="mac-arm64">Copiar</button></dd>
+                    <dd><code data-sha="mac-arm64">59261c4f220951268d5a9264164549c6bdf8791561a8608a3a8b03e74419f594</code> <button type="button" class="copy" data-copy="mac-arm64">Copiar</button></dd>
                   </div>
                   <div>
                     <dt>Intel</dt>
-                    <dd><span data-file="mac-x64">DeckClone-0.16.0-mac-x64.dmg</span>, <span data-size="mac-x64">131 MB</span></dd>
+                    <dd><span data-file="mac-x64">DeckClone-0.17.1-mac-x64.dmg</span>, <span data-size="mac-x64">131 MB</span></dd>
                   </div>
                   <div class="sha">
                     <dt>SHA-256</dt>
-                    <dd><code data-sha="mac-x64">ceb2252eb9c3d23370aaa751d9e4bf5d9e3e7a94145e7b2fd8054ff4657a5310</code> <button type="button" class="copy" data-copy="mac-x64">Copiar</button></dd>
+                    <dd><code data-sha="mac-x64">1fc3ba3364bfe4d036523462d7eb17b6e2467defd2b3e3e535b089d15d895292</code> <button type="button" class="copy" data-copy="mac-x64">Copiar</button></dd>
                   </div>
                 </dl>
               </div>
@@ -526,7 +530,7 @@
                   <summary>Conferir o SHA-256 do arquivo baixado</summary>
                   <div class="verify-body">
                     <p>No Terminal, dentro da pasta Downloads:</p>
-                    <pre><code id="cmd-mac">shasum -a 256 DeckClone-0.16.0-mac-arm64.dmg</code></pre>
+                    <pre><code id="cmd-mac">shasum -a 256 DeckClone-0.17.1-mac-arm64.dmg</code></pre>
                     <p>O resultado tem que ser igual ao código do arquivo que você baixou. Se for diferente, não abra o arquivo: baixe de novo por esta página.</p>
                   </div>
                 </details>
@@ -543,18 +547,18 @@
                 <h3 class="panel-title">Linux, 64 bits (AppImage)</h3>
                 <p class="panel-note">Para Linux com área de trabalho: Ubuntu, Mint, Debian, Fedora e outros. Ainda sem a imagem do pendrive inteiro e sem renomear o disco de destino.</p>
                 <div class="panel-actions">
-                  <a class="btn btn-primary btn-big" data-dl="linux" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.16.0/DeckClone-0.16.0-linux-x86_64.AppImage">
+                  <a class="btn btn-primary btn-big" data-dl="linux" href="https://github.com/hugokaique/deckclone-releases/releases/download/v0.17.1/DeckClone-0.17.1-linux-x86_64.AppImage">
                     <svg class="ic" aria-hidden="true"><use href="#i-down" /></svg>Baixar o AppImage
                   </a>
                 </div>
                 <dl class="facts">
                   <div>
                     <dt>Arquivo</dt>
-                    <dd><span data-file="linux">DeckClone-0.16.0-linux-x86_64.AppImage</span>, <span data-size="linux">115 MB</span></dd>
+                    <dd><span data-file="linux">DeckClone-0.17.1-linux-x86_64.AppImage</span>, <span data-size="linux">115 MB</span></dd>
                   </div>
                   <div class="sha">
                     <dt>SHA-256</dt>
-                    <dd><code data-sha="linux">d038b3e8a769bf3099f0e510ebb91e97813d5cc7f2e5b298c4cafc5be70e788c</code> <button type="button" class="copy" data-copy="linux">Copiar</button></dd>
+                    <dd><code data-sha="linux">cb88c9fa4178c420fec9f19d88effb343ba90aa81f3af62e26897e983af0942e</code> <button type="button" class="copy" data-copy="linux">Copiar</button></dd>
                   </div>
                 </dl>
               </div>
@@ -569,7 +573,7 @@
                   <summary>Conferir o SHA-256 do arquivo baixado</summary>
                   <div class="verify-body">
                     <p>No terminal, dentro da pasta Downloads:</p>
-                    <pre><code id="cmd-linux">sha256sum DeckClone-0.16.0-linux-x86_64.AppImage</code></pre>
+                    <pre><code id="cmd-linux">sha256sum DeckClone-0.17.1-linux-x86_64.AppImage</code></pre>
                   </div>
                 </details>
               </div>
@@ -590,6 +594,11 @@
           <!-- Os textos abaixo valem como estão; o app.js junta a lista com as versões publicadas no GitHub, então uma versão
                nova aparece sozinha (com as notas que estiverem na release). -->
           <ol class="log" id="log">
+            <li data-version="0.17.1">
+              <p class="log-v">0.17.1</p>
+              <time datetime="2026-12-22">22 de dezembro de 2026</time>
+              <p class="log-text">Formatar em FAT32: apaga um pendrive ou disco externo e deixa ele no formato que todo CDJ lê, até acima de 32 GB, que o Windows não formata. É nova: teste antes num pendrive sem nada importante. No Linux ainda não tem.</p>
+            </li>
             <li data-version="0.16.0">
               <p class="log-v">0.16.0</p>
               <time datetime="2026-12-17">17 de dezembro de 2026</time>
@@ -609,11 +618,6 @@
               <p class="log-v">0.14.0</p>
               <time datetime="2026-12-10">10 de dezembro de 2026</time>
               <p class="log-text">Comparar dois discos: mostra o que falta no SSD e no pendrive e copia o que você marcar, nos dois sentidos. Cancelar no meio da troca das bibliotecas deixou de ser um risco, e músicas com nome muito longo passaram a ser copiadas.</p>
-            </li>
-            <li data-version="0.13.0">
-              <p class="log-v">0.13.0</p>
-              <time datetime="2026-12-06">6 de dezembro de 2026</time>
-              <p class="log-text">Apagar pastas vazias que sobram no pendrive depois de tirar músicas.</p>
             </li>
           </ol>
           <p class="log-more"><a href="https://github.com/hugokaique/deckclone-releases/releases">Todas as versões</a> <a href="https://github.com/hugokaique/deckclone-releases/releases.atom">Receber as novas por feed</a></p>
